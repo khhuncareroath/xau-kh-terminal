@@ -1,20 +1,13 @@
 {
-  "time": "2026-11-30 22:40 UTC",
-  "price": 3627.76,
-  "last_bar": "2026-11-30 17:35:00-05:00",
-  "atr_5m": 1.24,
+  "time": "2026-11-30 22:50 UTC",
+  "price": 3629.43,
+  "last_bar": "2026-11-30 17:45:00-05:00",
+  "atr_5m": 1.16,
   "rules": "current",
   "timeframes": {
     "5m": {
       "bias": "bull",
       "last_events": [
-        {
-          "type": "MSS",
-          "dir": "bull",
-          "level": 3631.19,
-          "time": "2026-11-30 15:50:00-05:00",
-          "displacement": true
-        },
         {
           "type": "MSS",
           "dir": "bear",
@@ -28,6 +21,13 @@
           "level": 3626.95,
           "time": "2026-11-30 17:30:00-05:00",
           "displacement": false
+        },
+        {
+          "type": "BOS",
+          "dir": "bull",
+          "level": 3627.92,
+          "time": "2026-11-30 17:45:00-05:00",
+          "displacement": true
         }
       ],
       "order_blocks": [
@@ -44,7 +44,7 @@
           "dir": "bull",
           "lo": 3626.94,
           "hi": 3627.39,
-          "status": "open",
+          "status": "partial",
           "time": "2026-11-30 17:30:00-05:00"
         },
         {
@@ -313,10 +313,10 @@
   "sweeps": [
     {
       "side": "sell-side",
-      "level": 3620.56,
-      "name": "1H swing low",
-      "extreme": 3615.82392,
-      "time": "2026-11-30 09:40:00-05:00"
+      "level": 3630.55,
+      "name": "15m swing low",
+      "extreme": 3621.32617,
+      "time": "2026-11-30 09:50:00-05:00"
     },
     {
       "side": "buy-side",
@@ -334,19 +334,34 @@
     }
   ],
   "setup": {
-    "stage": 2,
-    "label": "Shift confirmed, no clear retest zone",
-    "dir": "bear",
+    "stage": 3,
+    "label": "Price is in the retest zone",
+    "dir": "bull",
+    "zone": [
+      3628.65,
+      3632.45
+    ],
+    "entry": 3630.55,
+    "stop": 3620.83,
+    "target": 3646.76,
+    "rr": 1.67,
     "reasons": [
-      "1H swing high at 3655.37 was swept and price closed back inside (buy-side liquidity taken).",
-      "Price closed beyond 3636.5: a bear structure shift right after the sweep."
-    ]
+      "15m swing low at 3630.55 was swept and price closed back inside (sell-side liquidity taken).",
+      "Price closed beyond 3632.2: a bull structure shift right after the sweep.",
+      "Retest zone: order block 3628.65-3632.45.",
+      "1H structure is bear: this goes against it, so treat as lower quality."
+    ],
+    "sweep_time": "2026-11-30 09:50:00-05:00",
+    "shift_time": "2026-11-30 12:05:00-05:00",
+    "sweep_extreme": 3621.33,
+    "sweep_name": "15m swing low",
+    "displacement": false,
+    "risk_atr": 8.42,
+    "note": "Idea to confirm with your own entry model, not a signal."
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "11-30 12:40",
-      "11-30 12:45",
       "11-30 12:50",
       "11-30 12:55",
       "11-30 13:00",
@@ -404,11 +419,11 @@
       "11-30 17:20",
       "11-30 17:25",
       "11-30 17:30",
-      "11-30 17:35"
+      "11-30 17:35",
+      "11-30 17:40",
+      "11-30 17:45"
     ],
     "ts": [
-      1796060400,
-      1796060700,
       1796061000,
       1796061300,
       1796061600,
@@ -466,23 +481,11 @@
       1796077200,
       1796077500,
       1796077800,
-      1796078100
+      1796078100,
+      1796078400,
+      1796078700
     ],
     "candles": [
-      [
-        3631.67,
-        3635.7,
-        3629.92,
-        3635.64,
-        251.0
-      ],
-      [
-        3635.48,
-        3636.63,
-        3634.12,
-        3635.54,
-        279.0
-      ],
       [
         3635.65,
         3641.09,
@@ -886,13 +889,25 @@
         3627.54,
         3627.81,
         3627.39,
-        3627.76,
+        3627.55,
+        238.5
+      ],
+      [
+        3627.53,
+        3627.79,
+        3627.53,
+        3627.77,
+        238.5
+      ],
+      [
+        3627.69,
+        3629.5,
+        3627.18,
+        3629.43,
         238.5
       ]
     ],
     "vwap": [
-      3652.36,
-      3652.31,
       3652.2,
       3652.16,
       3652.1,
@@ -950,11 +965,11 @@
       3649.69,
       3649.65,
       3649.61,
-      3649.57
+      3649.57,
+      3649.53,
+      3649.49
     ],
     "sd": [
-      21.04,
-      21.03,
       20.98,
       20.96,
       20.93,
@@ -1010,6 +1025,8 @@
       20.79,
       20.8,
       20.8,
+      20.81,
+      20.81,
       20.81,
       20.81,
       20.81
