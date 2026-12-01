@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-01 00:50 UTC",
-  "price": 3612.31,
-  "last_bar": "2026-11-30 19:45:00-05:00",
-  "atr_5m": 4.89,
+  "time": "2026-12-01 00:55 UTC",
+  "price": 3611.78,
+  "last_bar": "2026-11-30 19:50:00-05:00",
+  "atr_5m": 5.16,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -123,7 +123,7 @@
           "dir": "bear",
           "lo": 3613.96,
           "hi": 3619.94,
-          "status": "open",
+          "status": "partial",
           "time": "2026-11-30 19:00:00-05:00"
         },
         {
@@ -326,11 +326,11 @@
   },
   "sweeps": [
     {
-      "side": "buy-side",
-      "level": 3643.41,
-      "name": "15m swing high",
-      "extreme": 3644.18206,
-      "time": "2026-11-30 13:00:00-05:00"
+      "side": "sell-side",
+      "level": 3628.46,
+      "name": "15m swing low",
+      "extreme": 3627.92048,
+      "time": "2026-11-30 14:20:00-05:00"
     },
     {
       "side": "sell-side",
@@ -348,35 +348,16 @@
     }
   ],
   "setup": {
-    "stage": 2,
-    "label": "Shift confirmed, waiting for the retest",
-    "dir": "bear",
-    "zone": [
-      3635.57,
-      3639.29
-    ],
-    "entry": 3637.43,
-    "stop": 3645.65,
-    "target": 3624.9,
-    "rr": 1.52,
+    "stage": 1,
+    "label": "Sweep happened, waiting for a structure shift",
+    "dir": "bull",
     "reasons": [
-      "15m swing high at 3643.41 was swept and price closed back inside (buy-side liquidity taken).",
-      "Price closed beyond 3632.55: a bear structure shift right after the sweep.",
-      "Retest zone: fair value gap 3635.57-3639.29.",
-      "1H structure is bear: agrees."
-    ],
-    "sweep_time": "2026-11-30 13:00:00-05:00",
-    "shift_time": "2026-11-30 14:05:00-05:00",
-    "sweep_extreme": 3644.18,
-    "sweep_name": "15m swing high",
-    "displacement": false,
-    "risk_atr": 1.68,
-    "note": "Idea to confirm with your own entry model, not a signal."
+      "Prev day low at 3609.2 was swept and price closed back inside (sell-side liquidity taken)."
+    ]
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "11-30 14:50",
       "11-30 14:55",
       "11-30 15:00",
       "11-30 15:05",
@@ -435,10 +416,10 @@
       "11-30 19:30",
       "11-30 19:35",
       "11-30 19:40",
-      "11-30 19:45"
+      "11-30 19:45",
+      "11-30 19:50"
     ],
     "ts": [
-      1796068200,
       1796068500,
       1796068800,
       1796069100,
@@ -497,16 +478,10 @@
       1796085000,
       1796085300,
       1796085600,
-      1796085900
+      1796085900,
+      1796086200
     ],
     "candles": [
-      [
-        3632.55,
-        3633.32,
-        3631.39,
-        3633.2,
-        138.0
-      ],
       [
         3632.95,
         3632.95,
@@ -911,18 +886,24 @@
         3613.37,
         3603.71,
         3612.38,
-        0.0
+        400.0
       ],
       [
         3612.22,
-        3612.53,
-        3611.15,
-        3612.31,
+        3614.12,
+        3610.54,
+        3613.53,
+        0.0
+      ],
+      [
+        3612.57,
+        3612.57,
+        3609.59,
+        3611.78,
         205.0
       ]
     ],
     "vwap": [
-      3651.05,
       3651.02,
       3650.91,
       3650.87,
@@ -980,11 +961,11 @@
       3620.56,
       3620.12,
       3619.73,
-      3619.73,
-      3619.43
+      3618.99,
+      3618.99,
+      3618.71
     ],
     "sd": [
-      20.73,
       20.73,
       20.73,
       20.74,
@@ -1042,10 +1023,16 @@
       8.14,
       8.16,
       8.21,
-      8.21,
-      8.19
+      8.32,
+      8.32,
+      8.29
     ],
-    "marks": {}
+    "marks": {
+      "sweep": {
+        "price": 3609.2,
+        "i": 51
+      }
+    }
   },
   "disclaimer": "Mechanical analysis ideas, not signals or advice."
 }
