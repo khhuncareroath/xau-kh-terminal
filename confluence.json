@@ -1,15 +1,16 @@
 {
-  "time": "2026-12-03 14:20 UTC",
-  "price": 3740.94,
-  "atr_5m": 11.12,
+  "time": "2026-12-03 14:30 UTC",
+  "price": 3745.77,
+  "atr_5m": 10.33,
   "zones": [
     {
       "low": 3775.65,
-      "high": 3792.73,
-      "mid": 3784.19,
-      "score": 5.0,
-      "rating": "C",
+      "high": 3793.22,
+      "mid": 3784.43,
+      "score": 9.0,
+      "rating": "B",
       "families": [
+        "ICT PD array",
         "ICT session liquidity",
         "VWAP"
       ],
@@ -19,23 +20,28 @@
           "price": 3776.15
         },
         {
+          "name": "15m bear FVG",
+          "price": 3781.51
+        },
+        {
           "name": "VWAP +2s",
-          "price": 3792.23
+          "price": 3792.72
         }
       ],
       "role": "resistance",
-      "distance": 43.25,
+      "distance": 38.66,
       "location": "premium",
       "reasons": [
-        "2 level(s) agree across 2 source type(s): New York high 3776.15, VWAP +2s 3792.23",
+        "3 level(s) agree across 3 source type(s): New York high 3776.15, 15m bear FVG 3781.51, VWAP +2s 3792.72",
         "Zone sits in the premium half of yesterday's range.",
-        "VWAP 2-sigma band: statistically stretched, so mean reversion toward VWAP is common but not guaranteed."
+        "VWAP 2-sigma band: statistically stretched, so mean reversion toward VWAP is common but not guaranteed.",
+        "Fair value gap: a spot price moved through too fast; it often returns to rebalance before continuing."
       ]
     },
     {
-      "low": 3745.3,
+      "low": 3750.29,
       "high": 3767.83,
-      "mid": 3756.57,
+      "mid": 3759.06,
       "score": 8.5,
       "rating": "B",
       "families": [
@@ -44,12 +50,8 @@
       ],
       "sources": [
         {
-          "name": "15m bear FVG",
-          "price": 3745.8
-        },
-        {
           "name": "VWAP +1s",
-          "price": 3750.07
+          "price": 3750.79
         },
         {
           "name": "15m bear FVG",
@@ -73,10 +75,10 @@
         }
       ],
       "role": "resistance",
-      "distance": 15.62,
+      "distance": 13.29,
       "location": "premium",
       "reasons": [
-        "7 level(s) agree across 2 source type(s): 15m bear FVG 3745.8, VWAP +1s 3750.07, 15m bear FVG 3756.19, 5m bear OB 3756.48, 1H bear FVG 3758.47, 5m bear FVG 3762.86, 5m bear OB 3767.33",
+        "6 level(s) agree across 2 source type(s): VWAP +1s 3750.79, 15m bear FVG 3756.19, 5m bear OB 3756.48, 1H bear FVG 3758.47, 5m bear FVG 3762.86, 5m bear OB 3767.33",
         "Zone sits in the premium half of yesterday's range.",
         "Order block: the last opposite candle before a move that broke structure; price often reacts when it returns.",
         "Fair value gap: a spot price moved through too fast; it often returns to rebalance before continuing."
@@ -111,7 +113,7 @@
         }
       ],
       "role": "support",
-      "distance": -11.35,
+      "distance": -16.18,
       "location": "premium",
       "reasons": [
         "4 level(s) agree across 2 source type(s): 5m bull FVG 3722.11, New York low 3724.44, 15m bull OB 3732.22, 5m bull FVG 3737.07",
@@ -146,7 +148,7 @@
         },
         {
           "name": "VWAP",
-          "price": 3707.9
+          "price": 3708.87
         },
         {
           "name": "1H bull FVG",
@@ -154,10 +156,10 @@
         }
       ],
       "role": "support",
-      "distance": -40.77,
+      "distance": -45.6,
       "location": "premium",
       "reasons": [
-        "5 level(s) agree across 3 source type(s): Asia high 3690.04, London high 3699.24, 15m bull FVG 3706.43, VWAP 3707.9, 1H bull FVG 3710.3",
+        "5 level(s) agree across 3 source type(s): Asia high 3690.04, London high 3699.24, 15m bull FVG 3706.43, VWAP 3708.87, 1H bull FVG 3710.3",
         "Zone sits in the premium half of yesterday's range.",
         "Fair value gap: a spot price moved through too fast; it often returns to rebalance before continuing."
       ]
@@ -183,19 +185,25 @@
     {
       "zone": "3689.54-3710.8",
       "rating": "A",
-      "text": "IF price trades into 3689.54-3710.8 and rejects it (a sweep below that closes back above), look for longs toward 3756.57. Idea is invalid on a 5m close below 3678.42.",
+      "text": "IF price trades into 3689.54-3710.8 and rejects it (a sweep below that closes back above), look for longs toward 3759.06. Idea is invalid on a 5m close below 3679.21.",
       "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
     },
     {
       "zone": "3721.61-3737.57",
       "rating": "B",
-      "text": "IF price trades into 3721.61-3737.57 and rejects it (a sweep below that closes back above), look for longs toward 3756.57. Idea is invalid on a 5m close below 3710.49.",
+      "text": "IF price trades into 3721.61-3737.57 and rejects it (a sweep below that closes back above), look for longs toward 3759.06. Idea is invalid on a 5m close below 3711.28.",
       "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
     },
     {
-      "zone": "3745.3-3767.83",
+      "zone": "3775.65-3793.22",
       "rating": "B",
-      "text": "IF price trades into 3745.3-3767.83 and rejects it (a sweep above that closes back below), look for shorts toward 3729.59. Idea is invalid on a 5m close above 3778.95.",
+      "text": "IF price trades into 3775.65-3793.22 and rejects it (a sweep above that closes back below), look for shorts toward 3729.59. Idea is invalid on a 5m close above 3803.55.",
+      "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
+    },
+    {
+      "zone": "3750.29-3767.83",
+      "rating": "B",
+      "text": "IF price trades into 3750.29-3767.83 and rejects it (a sweep above that closes back below), look for shorts toward 3729.59. Idea is invalid on a 5m close above 3778.16.",
       "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
     }
   ],
