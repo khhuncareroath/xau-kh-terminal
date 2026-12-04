@@ -1,144 +1,83 @@
 {
  "idea": {
-  "t": 1796337029.3982694,
-  "valid_until": 1796365829.39827,
-  "price": 3733.39,
-  "swing": "bull",
+  "t": 1796367932.3599284,
+  "valid_until": 1796396732.3599286,
+  "price": 3635.09,
+  "swing": "bear",
   "internal": "bear",
   "ltf": "bear",
   "daily": "bull",
   "h1": "bear",
-  "rh": 3765.77,
-  "rl": 3648.84,
-  "eq": 3707.3,
-  "zone": "premium",
+  "rh": 3752.91,
+  "rl": 3629.45,
+  "eq": 3691.18,
+  "zone": "discount",
   "BUY": {
-   "trig": 3764.07,
-   "stop": 3749.07,
-   "zone": 3793.3,
-   "tp1": 3793.3,
-   "tp2": 3800.8
-  },
-  "SELL": {
-   "trig": 3730.51,
-   "stop": 3745.51,
-   "zone": 3721.35,
-   "tp1": 3715.51,
-   "tp2": 3700.51,
-   "htf_edge": {
-    "dist_r": 1.03,
-    "edge": 3724.44,
-    "tf": "15m",
-    "lo": 3724.44,
-    "hi": 3740.0,
-    "inside": "15m",
-    "in_zone": [
-     3724.44,
-     3740.0
-    ]
+   "trig": 3707.14,
+   "stop": 3702.14,
+   "zone": 3752.91,
+   "tp1": 3717.14,
+   "tp2": 3719.64,
+   "broke": {
+    "tf": "15m FVG",
+    "lo": 3703.9,
+    "hi": 3707.14
    }
   },
-  "done": {
-   "SELL": "weak",
-   "SELL_SZ": "note only",
-   "BUY_DZ": "zone broken"
+  "SELL": {
+   "trig": 3613.89,
+   "stop": 3622.13,
+   "zone": 3598.59,
+   "tp1": 3598.59,
+   "tp2": 3594.47,
+   "broke": {
+    "tf": "1H",
+    "lo": 3613.89,
+    "hi": 3621.22
+   }
   },
-  "atr15": 6.089148571428528,
+  "done": {},
+  "atr15": 9.087972857142859,
   "demand": [
    {
-    "lo": 3699.24,
-    "hi": 3713.61,
-    "tf": "15m FVG"
+    "lo": 3613.89,
+    "hi": 3621.22,
+    "tf": "1H"
    },
    {
-    "lo": 3672.41,
-    "hi": 3691.4,
-    "tf": "15m FVG"
+    "lo": 3588.44,
+    "hi": 3594.0,
+    "tf": "1H"
    }
   ],
   "supply": [
    {
-    "lo": 3733.99,
-    "hi": 3737.44,
+    "lo": 3654.84,
+    "hi": 3665.46,
     "tf": "15m FVG"
    },
    {
-    "lo": 3744.38,
-    "hi": 3748.41,
+    "lo": 3671.04,
+    "hi": 3674.48,
     "tf": "15m FVG"
    }
   ],
   "zone_signals": false,
   "BUY_DZ": {
-   "edge": 3713.61,
-   "stop": 3698.63,
-   "tp1": 3728.59,
-   "tp2": 3743.56,
+   "edge": 3621.22,
+   "stop": 3612.98,
+   "tp1": 3629.46,
+   "tp2": 3637.7,
    "zone": {
-    "tf": "15m FVG",
-    "lo": 3699.24,
-    "hi": 3713.61
+    "tf": "1H",
+    "lo": 3613.89,
+    "hi": 3621.22
    }
   },
-  "SELL_SZ": {
-   "edge": 3744.38,
-   "stop": 3749.38,
-   "tp1": 3739.38,
-   "tp2": 3734.38,
-   "zone": {
-    "tf": "15m FVG",
-    "lo": 3744.38,
-    "hi": 3748.41
-   }
-  },
-  "with_trend": "BUY",
-  "msg_id": 702,
-  "session": "Asia",
-  "checks": {
-   "SELL": {
-    "score": 5,
-    "of": 7,
-    "list": [
-     [
-      false,
-      "4H swing trend down",
-      "\u1793\u17b7\u1793\u17d2\u1793\u17b6\u1780\u17b6\u179a 4H \u178f\u17d2\u179a\u17bc\u179c\u1791\u17b7\u179f"
-     ],
-     [
-      true,
-      "1H structure down",
-      "Structure 1H \u178f\u17d2\u179a\u17bc\u179c\u1791\u17b7\u179f"
-     ],
-     [
-      true,
-      "15m structure turned down (BOS / CHOCH)",
-      "15m BOS/CHOCH \u178f\u17d2\u179a\u17bc\u179c\u1791\u17b7\u179f"
-     ],
-     [
-      true,
-      "5m confirmation down",
-      "5m \u1794\u1789\u17d2\u1787\u17b6\u1780\u17cb"
-     ],
-     [
-      true,
-      "strong 15m candle (displacement)",
-      "\u1791\u17c0\u1793 15m \u1781\u17d2\u179b\u17b6\u17c6\u1784"
-     ],
-     [
-      false,
-      "liquidity swept above first ($$)",
-      "\u1794\u17c4\u179f liquidity \u1798\u17bb\u1793"
-     ],
-     [
-      true,
-      "clear path: no demand before TP1",
-      "\u1782\u17d2\u1798\u17b6\u1793 Demand \u179a\u17b6\u17c6\u1784\u1798\u17bb\u1793 TP1"
-     ]
-    ],
-    "tier": null,
-    "htf_break": null
-   }
-  }
+  "SELL_SZ": null,
+  "with_trend": "SELL",
+  "msg_id": 716,
+  "session": "London"
  },
  "last_key": "SELL_SZ|2026-12-03 20:00:00-05:00",
  "count": {
