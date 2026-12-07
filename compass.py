@@ -21,6 +21,7 @@ import json
 import os
 import re
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -43,6 +44,28 @@ def crowd(st):
     if time.time() - c.get("t", 0) < 1800:
         return c.get("long")
     long_ = None
+    em, pw = os.environ.get("MYFXBOOK_EMAIL"), os.environ.get("MYFXBOOK_PASSWORD")
+    if em and pw:   # official free API (a free Myfxbook account, GitHub secrets); the session is never stored
+        try:
+            q = urllib.parse.urlencode({"email": em, "password": pw})
+            r = json.load(urllib.request.urlopen(f"https://www.myfxbook.com/api/login.json?{q}", timeout=15))
+            if not r.get("error") and r.get("session"):
+                sess = urllib.parse.urlencode({"session": r["session"]})
+                o = json.load(urllib.request.urlopen(f"https://www.myfxbook.com/api/get-community-outlook.json?{sess}", timeout=15))
+                for sy in o.get("symbols", []):
+                    if str(sy.get("name", "")).upper() == "XAUUSD":
+                        long_ = round(float(sy["longPercentage"]))
+                try:
+                    urllib.request.urlopen(f"https://www.myfxbook.com/api/logout.json?{sess}", timeout=10)
+                except Exception:
+                    pass
+            else:
+                print("compass: myfxbook login failed:", str(r.get("message", ""))[:80])
+        except Exception as e:
+            print("compass: myfxbook api unavailable:", e)
+        if long_ is not None:
+            st["crowd"] = {"t": time.time(), "long": long_}
+            return long_
     try:
         req = urllib.request.Request(MYFX, headers={"User-Agent": "Mozilla/5.0 (xau-kh-bot)"})
         html = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "ignore")
@@ -61,7 +84,7 @@ def crowd(st):
 
 
 def news_in(now_utc, start_utc, end_utc):
-    """(next high-impact USD event in [start-30min, end], next one within 36h) as (title, utc time)."""
+    """(next high-impact USD event in [start-30min, end], next one within 72h) as (title, utc time)."""
     ev = []
     for e in _jl("news.json").get("events", []):
         if str(e.get("impact", "")).lower() != "high":
@@ -74,7 +97,7 @@ def news_in(now_utc, start_utc, end_utc):
             ev.append((t, e.get("title", "news")))
     ev.sort()
     inside = next(((n, t) for t, n in ev if start_utc - timedelta(minutes=30) <= t <= end_utc), None)
-    soon = next(((n, t) for t, n in ev if t <= now_utc + timedelta(hours=36)), None)
+    soon = next(((n, t) for t, n in ev if t <= now_utc + timedelta(hours=72)), None)
     return inside, soon
 
 
@@ -97,7 +120,7 @@ def card(kz, tr, price, level, lname, now_utc, kz_start, kz_end, crowd_long, mac
     inside, soon = news_in(now_utc, kz_start, kz_end)
     nl = "🏛 News: "
     if soon:
-        nl += f"{soon[0]} {hm(soon[1])}" + (" ⚠️" if soon[1] - now_utc < timedelta(hours=12) else "")
+        nl += f"{soon[0]} {hm(soon[1])}" + (" ⚠️" if soon[1] - now_utc < timedelta(hours=24) else "")
     else:
         nl += "no big US news soon"
     if lean:
@@ -119,14 +142,19 @@ def card(kz, tr, price, level, lname, now_utc, kz_start, kz_end, crowd_long, mac
             against += 1
             notes.append("crowd on our side")
     else:
-        cl += "n/a"
+        cl = "😨 "
     rp = cot.get("range_pct") if cot.get("v") == 2 else None
     if rp is not None:
-        cl += f" · big money {'very long' if rp >= 85 else 'very short' if rp <= 15 else 'long' if cot.get('net', 0) > 0 else 'short'}"
+        net = cot.get("net", 0)
+        big = ("most long in a year" if rp >= 85 and net > 0 else "least short in a year" if rp >= 85 else
+               "least long in a year" if rp <= 15 and net > 0 else "most short in a year" if rp <= 15 else
+               "long" if net > 0 else "short")
+        cl += ("Big money: " if cl == "😨 " else " · big money ") + big
         if side and ((side == "BUY" and rp >= 85) or (side == "SELL" and rp <= 15)):
             against += 1
             notes.append("big money crowded")
-    lines.append(cl)
+    if cl != "😨 ":
+        lines.append(cl)
     # verdict
     if not side:
         lines.append("⛔ <b>Stay out · no big trend</b>")
