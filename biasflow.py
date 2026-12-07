@@ -3,10 +3,9 @@
 Every 15 minutes, after each 15m candle closes (loop.py runs this every 5-minute cycle; it acts once per new 15m candle):
  1. Structure trend for D, H4, H1, M15 from CLOSED candles. Swing pivots: 3 bars each side (confirmed 3 bars later).
     A close above the last swing high = ▲ Bull, a close below the last swing low = ▼ Bear (otherwise unchanged).
- 2. Flow (owner, 7 Dec 2026: follow the big trend): D + H4 pick the side. H1 + M15 turning aligned WITH that side
-    -> 🟢/🔴 direction post (🔥 all 3 pairs) · turning AGAINST it -> ⏸ "pullback, wait" · D + H4 mixed -> no post.
-    6h cooldown per kind. (A 2-year replay showed direction posts against H4 were the worst group, 0 of 9 quarters.)
- 3. 👀 Setup watch: H1+M15 aligned WITH D+H4 + inside a killzone (UTC+7: London 13:30-16:00, NY 19:30-22:30, by the 15m
+ 2. Bias (owner, 7 Dec 2026, winner of studies/bias_compare.py): D + H4 + H1 all agree -> 🟢/🔴 bias post.
+    When it ends: ⏸ paused (D + H4 still hold: an H1 pullback, never the other way) or ⛔ no bias. 6h cooldown.
+ 3. 👀 Setup watch: bias on + inside a killzone (UTC+7: London 13:30-16:00, NY 19:30-22:30, by the 15m
     candle's open time) + that 15m candle traded through the POC of the session BEFORE the current one.
     At most one per killzone per day.
  Ported from the owner's reference bias_flow_alerts.py (27 Nov 2026): same pivots, sessions, profile, messages and
@@ -40,24 +39,21 @@ ROWS, VA = 24, 0.70
 
 GUIDE = """📌 <b>Bias Flow · how it works (easy)</b>
 
-<b>3 steps (ZENN28):</b>
-1️⃣ <b>Side</b> = Daily + H4. Both ▲ → BUY only · both ▼ → SELL only · mixed → stay out.
-2️⃣ <b>Wait</b>: H1 + M15 against the side = a pullback, not a trade (⏸ alert).
-3️⃣ <b>Time</b>: H1 + M15 turn back with the side (🟢/🔴) → price at the level (POC) in a killzone → 👀 <b>Get ready</b>.
+🌍 <b>Big picture</b> · Daily + news + crowd (🧭 Compass card 13:15 · 19:15)
+📐 <b>Bias</b> · D + H4 + H1 all agree → 🟢 BUY only or 🔴 SELL only. Not all agree → no trade.
+🎯 <b>Key</b> · 15m: previous session POC (deep: VAL for BUY · VAH for SELL)
+⚡ <b>Trigger</b> · 5m, only after 👀: $ swept → strong candle (CISD) → enter in the FVG · SL beyond the sweep
 
-🧭 <b>Compass</b> before each killzone (13:15 · 19:15): big trend · news · crowd · right side today.
-
-<b>On the 5m chart (only after 👀):</b>
-• Price takes a low (BUY) or a high (SELL) = $ swept
-• A strong candle turns back = CISD
-• Enter on the pullback into the FVG · SL beyond the sweep · TP at least 2R
+Alerts:
+🟢/🔴 Bias starts · ⏸ Bias paused (H1 pullback: never trade the other way) · ⛔ No bias
+👀 Get ready: price at the key level in a killzone, with the bias
 ❌ No reaction, big news within 30 min, or SL too big = <b>no trade</b>
 
 ⏰ Killzones (Cambodia time): London 13:30–16:00 · New York 19:30–22:30
+📊 2-year test: the bias was right 56% of the time (BUY side stronger). Helps you stay on the right side, not a signal.
 
 🇰🇭 <b>ងាយៗ</b>
-D + H4 = ទិសធំ · រកតែទិសនោះ
-⏸ = ធ្លាក់/ឡើងបណ្ដោះអាសន្ន · កុំចូលផ្ទុយ · រង់ចាំ
+D + H4 + H1 ដូចគ្នា = ទិស · រកតែទិសនោះ · ⏸ = រង់ចាំ កុំចូលផ្ទុយ
 👀 = តម្លៃមកដល់ POC ក្នុង killzone → បើក 5m: $ swept → CISD → FVG
 
 <i>Alert = reminder, not a signal. The decision is yours · ការអប់រំ មិនមែនដំបូន្មាន</i>"""
@@ -222,38 +218,53 @@ def tf_line(tr):
     return " · ".join(f"{k} {arrow(tr[k]['state'])}" for k in ("D", "H4", "H1", "M15"))
 
 
+def bias_of(tr):
+    """Owner, 7 Dec 2026 (2-year test winner, studies/bias_compare.py): bias = Daily + H4 + H1 all agree."""
+    v = {tr[k]["state"] for k in ("D", "H4", "H1")}
+    return "BUY" if v == {"bull"} else "SELL" if v == {"bear"} else None
+
+
 def big_line(tr):
-    d, h4 = tr["D"]["state"], tr["H4"]["state"]
-    side = "BUY" if d == h4 == "bull" else "SELL" if d == h4 == "bear" else None
-    return side, f"📐 Big trend: <b>{side or 'MIXED'}</b> (D {arrow(d)} · H4 {arrow(h4)})"
+    b = bias_of(tr)
+    return b, (f"📐 Bias: <b>{b or 'NONE'}</b> (D {arrow(tr['D']['state'])} · H4 {arrow(tr['H4']['state'])} · "
+               f"H1 {arrow(tr['H1']['state'])})")
 
 
-def direction_post(bull, tr, pr, price, pnm, poc):
-    """Step 3 timing: H1 + M15 turned back WITH the big trend (D + H4). Only sent when they agree."""
-    full = len({p["status"] for p in pr}) == 1
-    side = "BUY" if bull else "SELL"
-    head = (f"🔥 <b>{side} · all timeframes agree</b>" if full else
-            f"{'🟢' if bull else '🔴'} <b>{side} · H1 + M15 back with the big trend</b>")
-    lines = [head, big_line(tr)[1] + f" · H1 {arrow(tr['H1']['state'])} · M15 {arrow(tr['M15']['state'])}",
-             f"🇰🇭 {'ទិសធំ ឡើង · រកតែ BUY · កុំ SELL' if bull else 'ទិសធំ ចុះ · រកតែ SELL · កុំ BUY'}",
+def key_line(side, vp, pnm):
+    """15m key levels of the previous session: POC, and the value-area edge on the bias side."""
+    if not vp:
+        return None
+    deep = vp["val"] if side == "BUY" else vp["vah"]
+    return f"🎯 Key (15m): <b>{vp['poc']:,.2f}</b> {pnm} POC · deep {deep:,.2f} {'VAL' if side == 'BUY' else 'VAH'}"
+
+
+def bias_post(side, tr, price, vp, pnm):
+    other = "SELL" if side == "BUY" else "BUY"
+    lines = [f"{'🟢' if side == 'BUY' else '🔴'} <b>BIAS {side} · D + H4 + H1 agree</b>", big_line(tr)[1],
+             f"Look only for {side} at the key level · never {other} today.",
+             f"🇰🇭 ទិស {'ឡើង' if side == 'BUY' else 'ចុះ'} · រកតែ {side} នៅកម្រិតសំខាន់ · កុំ {other}",
              f"💰 Price <b>{price:,.2f}</b>"]
-    if poc:
-        lines.append(f"🎯 Level: <b>{poc:,.2f}</b> ({pnm} POC) · in a killzone → 👀 Get ready")
-    lines += ["⛔ Don't chase. Wait for the level, then the 5m reaction.",
+    k = key_line(side, vp, pnm)
+    if k:
+        lines.append(k)
+    lines += ["⛔ Don't chase. In a killzone at the level → 👀 Get ready → 5m.",
               "<i>Reminder, not a signal · you decide</i>"]
     return "\n".join(lines)
 
 
-def pullback_post(bull_big, tr, price, pnm, poc):
-    """H1 + M15 turned AGAINST the big trend: a pullback, not a trade the other way (step 2: wait)."""
-    side = "BUY" if bull_big else "SELL"
-    other = "SELL" if bull_big else "BUY"
-    lines = [f"⏸ <b>Pullback {'down' if bull_big else 'up'} · big trend still {side}</b>",
-             big_line(tr)[1] + f" · H1 {arrow(tr['H1']['state'])} · M15 {arrow(tr['M15']['state'])}",
-             f"Don't {other}. Wait for H1 + M15 to turn back {'up' if bull_big else 'down'}.",
-             f"🇰🇭 កំពុង{'ធ្លាក់' if bull_big else 'ឡើង'}បណ្ដោះអាសន្ន · ទិសធំនៅតែ {side} · កុំ {other} · រង់ចាំ",
-             f"💰 Price <b>{price:,.2f}</b>" + (f" · level {poc:,.2f} ({pnm} POC)" if poc else ""),
-             "<i>Reminder, not a signal · you decide</i>"]
+def pause_post(was, tr, price):
+    """The bias ended. If D + H4 still hold the old side it is only an H1 pullback: wait, never flip."""
+    d, h4 = tr["D"]["state"], tr["H4"]["state"]
+    hold = (was == "BUY" and d == h4 == "bull") or (was == "SELL" and d == h4 == "bear")
+    other = "SELL" if was == "BUY" else "BUY"
+    if hold:
+        lines = [f"⏸ <b>Bias paused · H1 pullback · still no {other}</b>", big_line(tr)[1],
+                 f"Wait for H1 to turn back {'up' if was == 'BUY' else 'down'}. No trades the other way.",
+                 f"🇰🇭 H1 ថយក្រោយបណ្ដោះអាសន្ន · កុំ {other} · រង់ចាំ"]
+    else:
+        lines = ["⛔ <b>No bias · the big trend changed</b>", big_line(tr)[1],
+                 "Stay out until D + H4 + H1 agree again.", "🇰🇭 គ្មានទិសច្បាស់ · នៅក្រៅសិន"]
+    lines += [f"💰 Price <b>{price:,.2f}</b>", "<i>Reminder, not a signal · you decide</i>"]
     return "\n".join(lines)
 
 
@@ -261,7 +272,7 @@ def watch_post(kz, pnm, status, poc, price, tr=None):
     bull = "BULL" in status
     side = "BUY" if bull else "SELL"
     return "\n".join([
-        f"👀 <b>GET READY · {side}</b> (with the big trend)",
+        f"👀 <b>GET READY · {side}</b> (with the bias)",
         *([big_line(tr)[1]] if tr else []),
         f"Price is at the <b>{pnm} POC {poc:,.2f}</b> in the {kz} killzone (now {price:,.2f}).",
         "Open the 5m chart and wait for:",
@@ -341,40 +352,37 @@ def main(dry=False, df=None, now=None):
     pnm, poc = prev_session_poc(d15)
     if old is None:
         print("bias flow: first run, flow saved; alerts start from the next change")
+        st["bias"] = bias_of(tr)
     else:
-        # owner, 7 Dec 2026: follow the big trend. D + H4 pick the side; H1 + M15 only time it.
-        # H1 + M15 with the big side -> direction post · against it -> "pullback, wait" · no big side -> nothing.
-        big = pr[0]["status"]
-        new = pr[2]["status"]
-        full_now = len(set(status.values())) == 1 and new != "MIXED"
-        full_before = len(set(old.values())) == 1 and old.get("H1 + M15") != "MIXED"
-        turned = new != "MIXED" and old.get("H1 + M15") != new
-        last = st.get("last_dir", {})
-        if big != "MIXED" and (turned or (full_now and not full_before)):
-            with_big = new == big
-            key = new if with_big else "pull|" + new
-            cool = last15 - last.get(key, 0) < COOLDOWN_H * 3600 and not (full_now and not full_before)
-            if cool:
-                print("bias flow: same alert within", COOLDOWN_H, "h: not re-posted")
-            else:
-                text = (direction_post(new == "ALIGNED BULLISH", tr, pr, price, pnm, poc) if with_big
-                        else pullback_post(big == "ALIGNED BULLISH", tr, price, pnm, poc))
-                mid = send(text)
+        # owner, 7 Dec 2026: one bias, never a flip. Bias = D + H4 + H1 agree. Posts only when it starts or ends.
+        was, cur = st.get("bias"), bias_of(tr)
+        if "bias" not in st:
+            was = cur                      # first run of the new bias logic: remember, don't post
+        if cur != was:
+            last = st.get("last_dir", {})
+            key = f"on|{cur}" if cur else f"off|{was}"
+            if last15 - last.get(key, 0) < 2 * 3600:     # stops flicker; a real comeback after 2h is posted
+                print("bias flow: same alert within 2h: not re-posted")
+            elif cur or was:
+                pv = vp.get(pnm) if pnm else None
+                mid = send(bias_post(cur, tr, price, pv, pnm) if cur else pause_post(was, tr, price))
                 if not mid and not dry:
                     print("bias flow: post failed, will retry next cycle"); return
                 st["last_dir"] = dict(last, **{key: last15})
-                print("bias flow: posted", "direction" if with_big else "pullback", new)
-        elif turned:
-            print("bias flow: H1+M15", new, "but D+H4 mixed: no alert (no big trend)")
-    # 👀 setup watch (ZENN28): H1+M15 aligned · killzone · this 15m candle traded through the previous session's POC
-    h1m15 = pr[2]["status"]
+                print("bias flow: posted", key)
+        st["bias"] = cur
+    # 👀 Get ready (ZENN28): bias on · killzone · this 15m candle traded through the previous session's POC
+    bias = st["bias"]
     t_open = datetime.fromtimestamp(d15.index[-1].timestamp(), ICT)
     kz = killzone(t_open)
-    if kz and h1m15 != "MIXED" and h1m15 == pr[0]["status"] and poc:   # only WITH the big trend (D + H4)
+    if kz and bias and poc:
         key = f"{t_open:%Y-%m-%d}|{kz}"          # at most one per killzone per day
         bar = d15.iloc[-1]
-        if key not in st.get("watch", []) and bar["Low"] <= poc <= bar["High"]:
-            mid = send(watch_post(kz, pnm, h1m15, poc, price, tr))
+        verdict = (st.get("kz_ok") or {}).get(key, bias)     # the Compass said stay out -> no Get ready
+        if verdict != bias:
+            print("bias flow: Compass said stay out for", key, ": no Get ready")
+        elif key not in st.get("watch", []) and bar["Low"] <= poc <= bar["High"]:
+            mid = send(watch_post(kz, pnm, "ALIGNED BULLISH" if bias == "BUY" else "ALIGNED BEARISH", poc, price, tr))
             if mid or dry:
                 st["watch"] = (st.get("watch", []) + [key])[-20:]
                 print("bias flow: setup watch", key)

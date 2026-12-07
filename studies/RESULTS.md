@@ -573,3 +573,16 @@ Compass side (studies/compass_side.py, 1,078 killzone starts): with the D+H4 sid
 54% (24h), +0.94 ATR avg over 24h (older +1.15 / newest +0.44), t 2.9 (overlapping windows inflate it). Almost all of
 it is the BUY side (57%, +1.55 ATR) in gold's 2024-26 rise; the SELL side was a coin flip (49%, +0.01).
 Verdict: the big-trend side is a mild help ("don't fight the trend"), not a timing edge. Shown as context only.
+
+### Which timeframes make the bias? · studies/bias_compare.py · 7 Dec 2026
+1,078 killzone starts (Nov 2024 – Dec 2026). Right = price moved the bias way over 24h.
+| Bias | has a side | right 4h / 24h | avg 24h (older / newest) | flips/week |
+|---|---|---|---|---|
+| D+H4 (was live) | 58% | 53% / 54% | +0.94 ATR (+1.15 / +0.44) | 0.1 |
+| H4+H1 | 64% | 54% / 54% | +1.01 (+1.39 / +0.04) | 0.9 |
+| **D+H4+H1** | 38% | **56% / 56%** | **+1.40 (+1.80 / +0.41)** | 0.1 |
+| H4 only | 100% | 52% / 52% | +0.64 | 0.9 |
+(Weekly variants were dropped: the weekly series in this script is not trustworthy yet.) SELL side ~49% in every version.
+Built (owner: "best version, no alert that says buy then sell"): bias = D+H4+H1. Posts only when the bias starts
+(🟢/🔴), pauses (⏸ H1 pullback, D+H4 still hold: never the other way) or ends (⛔). 👀 Get ready only with the bias
+and only if that killzone's 🧭 Compass did not say stay out. Replay 23 Nov–5 Dec: 3 bias posts, 4 pauses, 0 flips.

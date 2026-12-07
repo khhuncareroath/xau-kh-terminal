@@ -2,7 +2,7 @@
 🧭 Bias Flow · Alerts topic. Owner, 7 Dec 2026: "quick, short, easy, before killzone: stay on the right side".
 
 Lines (SOP order: Technical side, Fundamental, Sentiment -> verdict):
-  📐 Big trend   D + H4 structure (biasflow.trend)              -> the side: BUY / SELL / none
+  📐 Bias        D + H4 + H1 agree (biasflow.bias_of)          -> BUY / SELL · D+H4 only -> WAIT · else none
   🏛 News        next high-impact USD event (news.json) + dollar/yield lean (macro.json)
   😨 Crowd       retail long/short % (Myfxbook community outlook, read contrarian) + big money (CFTC COT, cot.json)
   ✅ / ⚠️ / ⛔   right side today, size, stay out
@@ -102,12 +102,14 @@ def news_in(now_utc, start_utc, end_utc):
 
 
 def card(kz, tr, price, level, lname, now_utc, kz_start, kz_end, crowd_long, macro, cot, ict):
-    d, h4 = tr["D"]["state"], tr["H4"]["state"]
-    side = "BUY" if d == h4 == "bull" else "SELL" if d == h4 == "bear" else None
+    import biasflow as bf
+    d, h4, h1 = tr["D"]["state"], tr["H4"]["state"], tr["H1"]["state"]
+    side = bf.bias_of(tr)                                   # D + H4 + H1 agree (2-year test winner)
+    hold = "BUY" if d == h4 == "bull" else "SELL" if d == h4 == "bear" else None   # H1 only pulling back
     ar = lambda x: "▲" if x == "bull" else "▼" if x == "bear" else "–"
     hm = lambda t: t.astimezone(ict).strftime("%a %H:%M")
     lines = [f"🧭 <b>Before {kz} · {kz_start.astimezone(ict):%H:%M}</b>",
-             f"📐 Big trend: <b>{side or 'MIXED'}</b> (D {ar(d)} · H4 {ar(h4)})"]
+             f"📐 Bias: <b>{side or ('WAIT' if hold else 'NONE')}</b> (D {ar(d)} · H4 {ar(h4)} · H1 {ar(h1)})"]
     against, notes = 0, []
     # fundamental: dollar + yield lean (macro.json, fresh within 12h)
     lean = None
@@ -156,8 +158,12 @@ def card(kz, tr, price, level, lname, now_utc, kz_start, kz_end, crowd_long, mac
     if cl != "😨 ":
         lines.append(cl)
     # verdict
-    if not side:
-        lines.append("⛔ <b>Stay out · no big trend</b>")
+    if not side and hold:
+        other = "SELL" if hold == "BUY" else "BUY"
+        lines.append(f"⏸ <b>Wait · H1 pullback · never {other}</b>")
+        km = f"🇰🇭 H1 ថយក្រោយ · កុំ {other} · រង់ចាំ H1 ត្រឡប់"
+    elif not side:
+        lines.append("⛔ <b>Stay out · no clear trend</b>")
         km = "🇰🇭 ទិសមិនច្បាស់ · នៅក្រៅសិន"
     elif against >= 2:
         lines.append(f"⛔ <b>Stay out · trend and data disagree</b> ({', '.join(notes)})")
@@ -172,9 +178,12 @@ def card(kz, tr, price, level, lname, now_utc, kz_start, kz_end, crowd_long, mac
         lines.append(f"⏰ {inside[0]} {inside[1].astimezone(ict):%H:%M}: no trade 30 min before/after")
         km += f" · ព័ត៌មាន {inside[1].astimezone(ict):%H:%M} កុំចូលមុន/ក្រោយ 30 នាទី"
     if level and side:
-        lines.append(f"🎯 Level: <b>{level:,.2f}</b> ({lname} POC) · now {price:,.2f}")
+        k = bf.key_line(side, level, lname)
+        if k:
+            lines.append(k + f" · now {price:,.2f}")
     lines += [km, "<i>Help tool, not a signal · you decide</i>"]
-    return "\n".join(lines)
+    ok = side if side and against < 2 else None        # the killzone's verdict: Get ready only fires for this side
+    return "\n".join(lines), ok
 
 
 def run(st, send, d15, tr, last15, price, dry=False):
@@ -192,11 +201,12 @@ def run(st, send, d15, tr, last15, price, dry=False):
         if key in st.get("compass", []) and not dry:
             return
         vp = bf.sessions(d15).get(prev) or {}
-        text = card(name, tr, price, vp.get("poc"), prev, datetime.now(timezone.utc) if not dry else t.astimezone(timezone.utc),
+        text, ok = card(name, tr, price, vp or None, prev, datetime.now(timezone.utc) if not dry else t.astimezone(timezone.utc),
                     start.astimezone(timezone.utc), t.replace(hour=h1, minute=m1).astimezone(timezone.utc),
                     crowd(st), _jl("macro.json"), _jl("cot.json"), ict)
         mid = send(text)
         if mid or dry:
             st["compass"] = (st.get("compass", []) + [key])[-10:]
+            st["kz_ok"] = dict(list((st.get("kz_ok") or {}).items())[-9:], **{key: ok})
             print("compass: posted", key)
         return
