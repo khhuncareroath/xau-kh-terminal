@@ -1,0 +1,174 @@
+"""🧭 Compass: one short card 15 minutes before each killzone (UTC+7: 13:15 London · 19:15 New York), in the
+🧭 Bias Flow · Alerts topic. Owner, 7 Dec 2026: "quick, short, easy, before killzone: stay on the right side".
+
+Lines (SOP order: Technical side, Fundamental, Sentiment -> verdict):
+  📐 Big trend   D + H4 structure (biasflow.trend)              -> the side: BUY / SELL / none
+  🏛 News        next high-impact USD event (news.json) + dollar/yield lean (macro.json)
+  😨 Crowd       retail long/short % (Myfxbook community outlook, read contrarian) + big money (CFTC COT, cot.json)
+  ✅ / ⚠️ / ⛔   right side today, size, stay out
+  🎯 Level       the POC the Get-ready alert will watch in this killzone
+
+Verdict rules (simple, stated, not optimised):
+  no big side (D/H4 mixed)                        -> ⛔ stay out
+  count "against": macro lean opposite the side · crowd >= 70% on our side · COT >= 85% of 1y range on our side
+  2+ against -> ⛔ stay out · 1 -> ✅ side, small size · 0 -> ✅ side
+  high-impact news inside the killzone (or 30 min before) -> ⏰ no trade 30 min before/after it
+Only the D + H4 part was replayed (studies/biasflow_htf.py); news and crowd are context, not tested edges.
+Called from biasflow.main (once per closed 15m candle); state key "compass" in biasflow_state.json.
+COMPASS=off stops it.
+"""
+import json
+import os
+import re
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+import pandas as pd
+
+KZ = [("London", 13, 30, 16, 0, "Asia"), ("New York", 19, 30, 22, 30, "London")]   # UTC+7, level = this session's POC
+MYFX = "https://www.myfxbook.com/community/outlook/XAUUSD"
+
+
+def _jl(n):
+    try:
+        return json.load(open(n))
+    except Exception:
+        return {}
+
+
+def crowd(st):
+    """Retail long % for XAUUSD from Myfxbook (cached 30 min in st). None if unavailable."""
+    c = st.get("crowd") or {}
+    if time.time() - c.get("t", 0) < 1800:
+        return c.get("long")
+    long_ = None
+    try:
+        req = urllib.request.Request(MYFX, headers={"User-Agent": "Mozilla/5.0 (xau-kh-bot)"})
+        html = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "ignore")
+        txt = re.sub(r"<[^>]+>", " ", html)
+        txt = re.sub(r"\s+", " ", txt)
+        s = re.search(r"Short\s+(\d{1,3}(?:\.\d+)?)\s*%", txt)
+        l_ = re.search(r"Long\s+(\d{1,3}(?:\.\d+)?)\s*%", txt)
+        if s and l_ and 95 <= float(s.group(1)) + float(l_.group(1)) <= 105:
+            long_ = round(float(l_.group(1)))
+        else:
+            print("compass: crowd numbers not found on the page")
+    except Exception as e:
+        print("compass: crowd unavailable:", e)
+    st["crowd"] = {"t": time.time(), "long": long_}
+    return long_
+
+
+def news_in(now_utc, start_utc, end_utc):
+    """(next high-impact USD event in [start-30min, end], next one within 36h) as (title, utc time)."""
+    ev = []
+    for e in _jl("news.json").get("events", []):
+        if str(e.get("impact", "")).lower() != "high":
+            continue
+        try:
+            t = datetime.fromisoformat(e["time"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if t >= now_utc - timedelta(minutes=30):
+            ev.append((t, e.get("title", "news")))
+    ev.sort()
+    inside = next(((n, t) for t, n in ev if start_utc - timedelta(minutes=30) <= t <= end_utc), None)
+    soon = next(((n, t) for t, n in ev if t <= now_utc + timedelta(hours=36)), None)
+    return inside, soon
+
+
+def card(kz, tr, price, level, lname, now_utc, kz_start, kz_end, crowd_long, macro, cot, ict):
+    d, h4 = tr["D"]["state"], tr["H4"]["state"]
+    side = "BUY" if d == h4 == "bull" else "SELL" if d == h4 == "bear" else None
+    ar = lambda x: "▲" if x == "bull" else "▼" if x == "bear" else "–"
+    hm = lambda t: t.astimezone(ict).strftime("%a %H:%M")
+    lines = [f"🧭 <b>Before {kz} · {kz_start.astimezone(ict):%H:%M}</b>",
+             f"📐 Big trend: <b>{side or 'MIXED'}</b> (D {ar(d)} · H4 {ar(h4)})"]
+    against, notes = 0, []
+    # fundamental: dollar + yield lean (macro.json, fresh within 12h)
+    lean = None
+    try:
+        mt = datetime.strptime(macro["time"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+        if now_utc - mt < timedelta(hours=12):
+            lean = "up" if macro.get("score", 0) > 0 else "down" if macro.get("score", 0) < 0 else None
+    except Exception:
+        pass
+    inside, soon = news_in(now_utc, kz_start, kz_end)
+    nl = "🏛 News: "
+    if soon:
+        nl += f"{soon[0]} {hm(soon[1])}" + (" ⚠️" if soon[1] - now_utc < timedelta(hours=12) else "")
+    else:
+        nl += "no big US news soon"
+    if lean:
+        nl += f" · dollar/yields {'help gold ▲' if lean == 'up' else 'weigh on gold ▼'}"
+        if side and (lean == "up") != (side == "BUY"):
+            against += 1
+            notes.append("news/dollar against")
+    lines.append(nl)
+    # sentiment: crowd (contrarian) + big money
+    cl = "😨 Crowd: "
+    if crowd_long is not None:
+        if crowd_long >= 70:
+            cl += f"{crowd_long}% long · crowded BUY ⚠️"
+        elif crowd_long <= 30:
+            cl += f"{100 - crowd_long}% short · crowded SELL ⚠️"
+        else:
+            cl += f"{crowd_long}% long · undecided"
+        if side and ((side == "BUY" and crowd_long >= 70) or (side == "SELL" and crowd_long <= 30)):
+            against += 1
+            notes.append("crowd on our side")
+    else:
+        cl += "n/a"
+    rp = cot.get("range_pct") if cot.get("v") == 2 else None
+    if rp is not None:
+        cl += f" · big money {'very long' if rp >= 85 else 'very short' if rp <= 15 else 'long' if cot.get('net', 0) > 0 else 'short'}"
+        if side and ((side == "BUY" and rp >= 85) or (side == "SELL" and rp <= 15)):
+            against += 1
+            notes.append("big money crowded")
+    lines.append(cl)
+    # verdict
+    if not side:
+        lines.append("⛔ <b>Stay out · no big trend</b>")
+        km = "🇰🇭 ទិសមិនច្បាស់ · នៅក្រៅសិន"
+    elif against >= 2:
+        lines.append(f"⛔ <b>Stay out · trend and data disagree</b> ({', '.join(notes)})")
+        km = "🇰🇭 ទិន្នន័យផ្ទុយគ្នា · នៅក្រៅសិន"
+    else:
+        dip = "dips" if side == "BUY" else "rallies"
+        other = "SELL" if side == "BUY" else "BUY"
+        lines.append(f"✅ <b>Right side: {side} {dip} only · don't {other}</b>" + (f" · ⚠️ small size ({notes[0]})" if against else ""))
+        km = (f"🇰🇭 ទិសធំ {'ឡើង' if side == 'BUY' else 'ចុះ'} · រកតែ {side} ពេល{'ធ្លាក់' if side == 'BUY' else 'ឡើង'} · កុំ {other}"
+              + (" · Lot តូច" if against else ""))
+    if inside:
+        lines.append(f"⏰ {inside[0]} {inside[1].astimezone(ict):%H:%M}: no trade 30 min before/after")
+        km += f" · ព័ត៌មាន {inside[1].astimezone(ict):%H:%M} កុំចូលមុន/ក្រោយ 30 នាទី"
+    if level and side:
+        lines.append(f"🎯 Level: <b>{level:,.2f}</b> ({lname} POC) · now {price:,.2f}")
+    lines += [km, "<i>Help tool, not a signal · you decide</i>"]
+    return "\n".join(lines)
+
+
+def run(st, send, d15, tr, last15, price, dry=False):
+    """Post the card once per killzone per day, on the 15m close that comes 15 min before it starts."""
+    if os.environ.get("COMPASS", "on") == "off":
+        return
+    import biasflow as bf
+    ict = bf.ICT
+    t = datetime.fromtimestamp(last15, ict)          # close time of the newest 15m candle
+    for name, h0, m0, h1, m1, prev in KZ:
+        start = t.replace(hour=h0, minute=m0, second=0, microsecond=0)
+        if not (start - timedelta(minutes=15) <= t < start):
+            continue
+        key = f"{t:%Y-%m-%d}|{name}"
+        if key in st.get("compass", []) and not dry:
+            return
+        vp = bf.sessions(d15).get(prev) or {}
+        text = card(name, tr, price, vp.get("poc"), prev, datetime.now(timezone.utc) if not dry else t.astimezone(timezone.utc),
+                    start.astimezone(timezone.utc), t.replace(hour=h1, minute=m1).astimezone(timezone.utc),
+                    crowd(st), _jl("macro.json"), _jl("cot.json"), ict)
+        mid = send(text)
+        if mid or dry:
+            st["compass"] = (st.get("compass", []) + [key])[-10:]
+            print("compass: posted", key)
+        return

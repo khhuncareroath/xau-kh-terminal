@@ -2,6 +2,7 @@
 Needs yfinance (already used by most gold engines; add 'yfinance' to requirements.txt if missing)."""
 import json
 from datetime import datetime, timezone
+import pandas as pd
 import yfinance as yf
 
 def series(t):
@@ -13,6 +14,16 @@ def main():
     dxc = (dx.iloc[-1] / dx.iloc[-24] - 1) * 100
     tyc = (ty.iloc[-1] - ty.iloc[-24]) * 100          # basis points
     gcc = (gc.iloc[-1] / gc.iloc[-24] - 1) * 100
+    try:   # the futures series can jump on a contract roll: use the spot gold members trade when available
+        import engine
+        sp = engine.load("5m", "10d")["Close"].dropna()
+        ago = sp[sp.index <= sp.index[-1] - pd.Timedelta(hours=24)]
+        ago5 = sp[sp.index <= sp.index[-1] - pd.Timedelta(days=5)]
+        if len(ago):
+            gcc = (sp.iloc[-1] / ago.iloc[-1] - 1) * 100
+            gc = pd.concat([ago5.iloc[-1:] if len(ago5) else sp.iloc[:1], sp.iloc[-1:]])
+    except Exception as e:
+        print("macro: spot gold unavailable, using futures:", e)
     score = (-1 if dxc > .15 else 1 if dxc < -.15 else 0) + (-1 if tyc > 3 else 1 if tyc < -3 else 0)
     verdict = "Supports gold up" if score > 0 else "Supports gold down" if score < 0 else "Mixed signals"
     note = f"Dollar {dxc:+.2f}% and 10y yield {tyc:+.0f}bp in 24h: {verdict.lower()}"

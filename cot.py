@@ -22,7 +22,7 @@ def pick(rec, *need, avoid=("change", "pct", "spread", "old", "other", "traders"
 
 def fetch():
     q = {"$where": "upper(market_and_exchange_names) like '%GOLD - COMMODITY EXCHANGE%'",
-         "$order": "report_date_as_yyyy_mm_dd DESC", "$limit": "53"}
+         "$order": "report_date_as_yyyy_mm_dd DESC", "$limit": "160"}
     req = urllib.request.Request(URL + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "xau-kh-bot"})
     return json.load(urllib.request.urlopen(req, timeout=30))
 
@@ -32,10 +32,16 @@ def main():
         old = json.load(open(OUT))
     except Exception:
         old = {}
-    if time.time() - old.get("checked", 0) < 6 * 3600:
+    if time.time() - old.get("checked", 0) < 6 * 3600 and old.get("v") == 2:   # v2: main contract only
         return
     try:
         rows = fetch()
+        # the LIKE also matches MICRO GOLD etc.: keep the main COMEX gold contract only, one row per report date
+        kn = "market_and_exchange_names"
+        rows = [r for r in rows if str(r.get(kn, "")).upper().startswith("GOLD - ")] or rows
+        seen = set()
+        rows = [r for r in rows if not (r.get("report_date_as_yyyy_mm_dd") in seen or seen.add(r.get("report_date_as_yyyy_mm_dd")))]
+        rows = rows[:53]
         r0 = rows[0]
         kl, ks = pick(r0, "m_money", "long", "all"), pick(r0, "m_money", "short", "all")
         koi, kd = pick(r0, "open_interest", "all"), pick(r0, "report_date")
@@ -43,14 +49,14 @@ def main():
             raise ValueError(f"fields not found in {list(r0)[:40]}")
         net = [int(float(r[kl])) - int(float(r[ks])) for r in rows if r.get(kl) and r.get(ks)]
         lo, hi = min(net), max(net)
-        out = {"checked": time.time(), "date": r0[kd][:10], "long": int(float(r0[kl])), "short": int(float(r0[ks])),
+        out = {"v": 2, "checked": time.time(), "date": r0[kd][:10], "long": int(float(r0[kl])), "short": int(float(r0[ks])),
                "net": net[0], "net_change": net[0] - net[1] if len(net) > 1 else None,
                "open_interest": int(float(r0[koi])) if koi and r0.get(koi) else None,
                "range_pct": round(100 * (net[0] - lo) / (hi - lo)) if hi > lo else None, "weeks": len(net)}
         json.dump(out, open(OUT, "w"), indent=1)
         print("cot:", out)
     except Exception as e:
-        old["checked"] = time.time()
+        old["checked"], old["v"] = time.time(), 2
         old["error"] = str(e)[:300]
         json.dump(old, open(OUT, "w"), indent=1)
         print("cot failed:", e)

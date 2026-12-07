@@ -543,3 +543,24 @@ beyond). Bounce = touch + close back, SL 0.5 ATR past the line; break = first cl
 Same lesson as every crypto test so far: short-timeframe lines and fades lose after fees; slow, higher-timeframe
 breaks held for days are positive on both coins but not proven on BTC. No signal. Trendlines are drawn on the map and
 can trigger a 📍 update (where price is + if/then), which is information, not a trade.
+
+## 🧭 Bias Flow vs the big trend · studies/biasflow_htf.py · 7 Dec 2026
+Owner: a SELL Get-ready fired while D ▲ and H4 ▲ and price went straight up. Replay of biasflow's own rules on 2 years
+of spot (Nov 2024 – Dec 2026), causal (trend known only after the candle closes; the alert's trade starts after the bar
+that triggered it closes). Stand-in trades: Get ready = limit at the POC, direction = market at the alert close;
+SL 1 x ATR(15m), TP 2R, 24h max, 0.30 $ cost.
+
+| Alert | Trades | Avg R (older / newest) | t | +quarters | Proven |
+|---|---|---|---|---|---|
+| Get ready, all (as live) | 411 | -0.11 (-0.11 / -0.11) | -1.6 | 1 of 9 | no |
+| Get ready, with H4 | 261 | -0.11 (-0.08 / -0.20) | -1.3 | 4 of 9 | no |
+| Get ready, all 3 pairs | 164 | -0.05 (+0.04 / -0.30) | -0.5 | 4 of 8 | no |
+| Direction, all (as live) | 981 | -0.04 | -1.0 | 2 of 9 | no |
+| Direction, AGAINST H4 | 445 | -0.07 | -1.1 | 0 of 9 | no |
+| Direction, all 3 pairs | 320 | -0.01 | -0.1 | 5 of 9 | no |
+
+(A first run showed +0.27R for Get ready: it entered on the touch bar before the alert could exist. Fixed; the edge vanished.)
+Decision (owner said build): D + H4 pick the side. Direction posts only WITH it, ⏸ "pullback, wait" when H1+M15 turn
+against it, nothing when D/H4 are mixed; Get ready only with the big side; the unproven coach "Ready plan" removed.
+New 🧭 Compass card 15 min before each killzone (big trend · news · crowd · verdict). None of this is a proven edge:
+it keeps members off the side the replay shows is worst. Next: the full 5m entry (sweep -> CISD -> FVG).
