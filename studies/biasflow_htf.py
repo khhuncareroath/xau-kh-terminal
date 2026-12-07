@@ -82,6 +82,64 @@ def simulate(d5, t0, entry, bull, risk, limit=False):
     return ((last - entry) if bull else (entry - last)) / risk - COST / risk
 
 
+def confirm5(d5, t0, t_end, bull, atr15):
+    """ZENN28 5m entry after the Get ready: sweep (5m low/high takes the prior 30 min extreme) -> CISD (a close
+    beyond the sweep candle's opposite end) -> FVG formed by that move -> limit at the FVG middle, SL beyond the
+    sweep, TP 2R. Sweep must happen before the killzone ends; the limit waits 2h. Skip if SL > 2 x ATR(15m)."""
+    w = d5[(d5.index >= t0 - pd.Timedelta(minutes=30)) & (d5.index < t_end + pd.Timedelta(hours=26))]
+    if len(w) < 12:
+        return None
+    o, h, l, c = (w[k].to_numpy() for k in ("Open", "High", "Low", "Close"))
+    idx = w.index
+    start = int(np.searchsorted(idx, t0))
+    for s_ in range(max(start, 6), len(w)):
+        if idx[s_] >= t_end:
+            return None
+        prior_lo, prior_hi = l[s_ - 6:s_].min(), h[s_ - 6:s_].max()
+        swept = l[s_] < prior_lo if bull else h[s_] > prior_hi
+        if not swept:
+            continue
+        ext = l[s_] if bull else h[s_]
+        for k in range(s_ + 1, min(s_ + 7, len(w))):        # CISD within 30 min
+            ext = min(ext, l[k]) if bull else max(ext, h[k])
+            if (c[k] > h[s_]) if bull else (c[k] < l[s_]):
+                # FVG in the 3 candles ending at k or k+1
+                for m in (k, k + 1):
+                    if m >= len(w) or m < 2:
+                        continue
+                    if bull and l[m] > h[m - 2]:
+                        entry = (l[m] + h[m - 2]) / 2
+                    elif not bull and h[m] < l[m - 2]:
+                        entry = (h[m] + l[m - 2]) / 2
+                    else:
+                        continue
+                    sl = ext - 0.10 if bull else ext + 0.10
+                    risk = abs(entry - sl)
+                    if risk <= 0.3 or risk > 2 * atr15:
+                        return None
+                    tp = entry + 2 * risk if bull else entry - 2 * risk
+                    filled = False
+                    for n in range(m + 1, len(w)):
+                        if not filled:
+                            if idx[n] > idx[m] + pd.Timedelta(hours=2):
+                                return None
+                            if l[n] <= entry <= h[n]:
+                                filled, tf = True, idx[n]
+                            else:
+                                continue
+                        if idx[n] > tf + pd.Timedelta(hours=24):
+                            x = c[n - 1]
+                            return ((x - entry) if bull else (entry - x)) / risk - COST / risk
+                        if (l[n] <= sl) if bull else (h[n] >= sl):
+                            return -1 - COST / risk
+                        if (h[n] >= tp) if bull else (l[n] <= tp):
+                            return 2 - COST / risk
+                    return None
+                return None
+        return None      # only the first sweep counts
+    return None
+
+
 def main():
     df = engine._read_csv("data/xau_5m.csv.gz")
     if df.index.tz is None:
@@ -106,7 +164,7 @@ def main():
         poc_at[i0:i1 + 1] = prev
         vp = bf.profile(d15.loc[ts]) if len(ts) >= 3 else None
         prev = vp["poc"] if vp else np.nan
-    ready, direc = [], []
+    ready, direc, ready5 = [], [], []
     seen = set()
     last_h1m15 = None
     last_dir = {}
@@ -137,9 +195,13 @@ def main():
                 r = simulate(df, t_close, float(poc), al == "bull", float(atr[i]), limit=True)   # alert posts after the bar closes
                 if r is not None:
                     ready.append((d15.index[i], r, tag, al))
+                kz_end = t_open.replace(hour=16 if kz == "London" else 22, minute=0 if kz == "London" else 30)
+                r5 = confirm5(df, t_close, kz_end.tz_convert("UTC"), al == "bull", float(atr[i]))
+                if r5 is not None:
+                    ready5.append((d15.index[i], r5, tag, al))
     split = d15.index[int(len(d15) * 0.7)]
     lines = [f"Data {df.index[0]:%Y-%m-%d} -> {df.index[-1]:%Y-%m-%d}", ""]
-    for nm, ev in (("Get ready", ready), ("Direction", direc)):
+    for nm, ev in (("Get ready", ready), ("Get ready + 5m sweep -> CISD -> FVG", ready5), ("Direction", direc)):
         lines.append(f"## {nm}")
         lines.append("| Group | trades | win% | avg R | older | newest | t | +quarters | proven | buy / sell |")
         lines.append("|---|---|---|---|---|---|---|---|---|---|")

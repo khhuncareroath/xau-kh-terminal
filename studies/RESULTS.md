@@ -564,3 +564,12 @@ Decision (owner said build): D + H4 pick the side. Direction posts only WITH it,
 against it, nothing when D/H4 are mixed; Get ready only with the big side; the unproven coach "Ready plan" removed.
 New 🧭 Compass card 15 min before each killzone (big trend · news · crowd · verdict). None of this is a proven edge:
 it keeps members off the side the replay shows is worst. Next: the full 5m entry (sweep -> CISD -> FVG).
+
+### Step 3 (5m sweep -> CISD -> FVG after Get ready) and the Compass side · 7 Dec 2026
+5m entry (sweep of the prior 30 min extreme -> close beyond the sweep candle -> FVG -> limit at its middle, SL beyond
+the sweep, TP 2R, skip if SL > 2 ATR15): all 70 trades -0.04R, with H4 46 trades -0.22R, all 3 pairs 26 trades -0.13R.
+Too few trades and negative: NOT proven. Get ready stays a reminder with "small size, not proven".
+Compass side (studies/compass_side.py, 1,078 killzone starts): with the D+H4 side price moved the right way 53% (4h) /
+54% (24h), +0.94 ATR avg over 24h (older +1.15 / newest +0.44), t 2.9 (overlapping windows inflate it). Almost all of
+it is the BUY side (57%, +1.55 ATR) in gold's 2024-26 rise; the SELL side was a coin flip (49%, +0.01).
+Verdict: the big-trend side is a mild help ("don't fight the trend"), not a timing edge. Shown as context only.
