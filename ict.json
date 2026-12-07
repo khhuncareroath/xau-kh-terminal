@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-07 22:15 UTC",
-  "price": 3781.08,
-  "last_bar": "2026-12-07 17:10:00-05:00",
-  "atr_5m": 1.49,
+  "time": "2026-12-07 22:25 UTC",
+  "price": 3780.86,
+  "last_bar": "2026-12-07 17:20:00-05:00",
+  "atr_5m": 1.32,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -58,7 +58,7 @@
           "dir": "bull",
           "lo": 3779.35,
           "hi": 3780.58,
-          "status": "open",
+          "status": "partial",
           "time": "2026-12-07 16:55:00-05:00"
         },
         {
@@ -312,13 +312,6 @@
   },
   "sweeps": [
     {
-      "side": "sell-side",
-      "level": 3753.19,
-      "name": "Asia low",
-      "extreme": 3751.65095,
-      "time": "2026-12-07 09:15:00-05:00"
-    },
-    {
       "side": "buy-side",
       "level": 3765.77,
       "name": "1H swing high",
@@ -331,22 +324,44 @@
       "name": "15m swing high",
       "extreme": 3772.708,
       "time": "2026-12-07 09:45:00-05:00"
+    },
+    {
+      "side": "sell-side",
+      "level": 3755.39,
+      "name": "1H swing low",
+      "extreme": 3754.54324,
+      "time": "2026-12-07 11:15:00-05:00"
     }
   ],
   "setup": {
-    "stage": 4,
-    "label": "Idea void: price took out the sweep extreme",
-    "dir": "bear",
+    "stage": 2,
+    "label": "Shift confirmed, waiting for the retest",
+    "dir": "bull",
+    "zone": [
+      3749.95,
+      3753.79
+    ],
+    "entry": 3751.87,
+    "stop": 3754.04,
+    "target": 3761.82,
+    "rr": 4.58,
     "reasons": [
-      "15m swing high at 3771.45 was swept and price closed back inside (buy-side liquidity taken).",
-      "Price closed beyond 3770.17: a bear structure shift right after the sweep."
-    ]
+      "1H swing low at 3755.39 was swept and price closed back inside (sell-side liquidity taken).",
+      "Price closed beyond 3754.82: a bull structure shift right after the sweep.",
+      "Retest zone: order block 3749.95-3753.79.",
+      "1H structure is bull: agrees."
+    ],
+    "sweep_time": "2026-12-07 11:15:00-05:00",
+    "shift_time": "2026-12-07 13:15:00-05:00",
+    "sweep_extreme": 3754.54,
+    "sweep_name": "1H swing low",
+    "displacement": true,
+    "risk_atr": 1.65,
+    "note": "Idea to confirm with your own entry model, not a signal."
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-07 12:15",
-      "12-07 12:20",
       "12-07 12:25",
       "12-07 12:30",
       "12-07 12:35",
@@ -404,11 +419,11 @@
       "12-07 16:55",
       "12-07 17:00",
       "12-07 17:05",
-      "12-07 17:10"
+      "12-07 17:10",
+      "12-07 17:15",
+      "12-07 17:20"
     ],
     "ts": [
-      1796663700,
-      1796664000,
       1796664300,
       1796664600,
       1796664900,
@@ -466,23 +481,11 @@
       1796680500,
       1796680800,
       1796681100,
-      1796681400
+      1796681400,
+      1796681700,
+      1796682000
     ],
     "candles": [
-      [
-        3759.86,
-        3761.74,
-        3759.86,
-        3761.49,
-        205.0
-      ],
-      [
-        3761.14,
-        3762.67,
-        3757.6,
-        3761.9,
-        339.0
-      ],
       [
         3760.62,
         3760.62,
@@ -885,14 +888,26 @@
       [
         3781.02,
         3781.16,
-        3780.8,
-        3781.08,
+        3780.72,
+        3780.76,
+        258.5
+      ],
+      [
+        3780.81,
+        3781.02,
+        3780.29,
+        3780.96,
+        258.5
+      ],
+      [
+        3780.89,
+        3781.13,
+        3780.84,
+        3780.86,
         258.5
       ]
     ],
     "vwap": [
-      3773.95,
-      3773.91,
       3773.65,
       3773.54,
       3773.45,
@@ -950,11 +965,11 @@
       3772.5,
       3772.52,
       3772.54,
-      3772.56
+      3772.56,
+      3772.57,
+      3772.59
     ],
     "sd": [
-      15.57,
-      15.56,
       15.63,
       15.67,
       15.71,
@@ -1012,9 +1027,22 @@
       15.23,
       15.22,
       15.21,
-      15.2
+      15.2,
+      15.19,
+      15.18
     ],
-    "marks": {}
+    "marks": {
+      "mss": {
+        "level": 3754.82,
+        "i": 10
+      },
+      "zone": {
+        "lo": 3749.95,
+        "hi": 3753.79,
+        "kind": "ob",
+        "i": 6
+      }
+    }
   },
   "disclaimer": "Mechanical analysis ideas, not signals or advice."
 }
