@@ -1,39 +1,23 @@
 {
- "time": "2026-12-08 12:35 UTC",
- "last_bar": "2026-12-08 07:30:00-05:00",
- "price": 3769.63,
+ "time": "2026-12-08 12:45 UTC",
+ "last_bar": "2026-12-08 07:40:00-05:00",
+ "price": 3771.08,
  "signals": [
   {
-   "entry": 3773.47,
-   "dir": "bear",
-   "stop": 3787.5,
-   "target": 3752.42,
-   "trigger_time": "2026-12-08 07:30:00-05:00",
-   "model": "vp_shape",
-   "rr": 1.5,
+   "entry": 3771.08,
+   "dir": "bull",
+   "stop": 3766.05,
+   "target": 3780.43,
+   "trigger_time": "2026-12-08 08:00:00-05:00",
+   "model": "vwap_fade",
+   "rr": 1.86,
    "proven": false,
    "backtest": {
-    "trades": 244,
-    "win_rate_pct": 49,
-    "avg_R": 0.15
+    "trades": 632,
+    "win_rate_pct": 31,
+    "avg_R": -0.155
    },
-   "description": "Volume profile shape of the last session (P = buy, b = sell the pullback to the POC), 2R target"
-  },
-  {
-   "entry": 3773.47,
-   "dir": "bear",
-   "stop": 3787.5,
-   "target": 3745.4,
-   "trigger_time": "2026-12-08 07:30:00-05:00",
-   "model": "vp_turn",
-   "rr": 2.0,
-   "proven": false,
-   "backtest": {
-    "trades": 124,
-    "win_rate_pct": 47,
-    "avg_R": 0.246
-   },
-   "description": "\ud83d\udcca VOLUME TURN: last session's volume profile shows a new side in control (4H not agreeing yet); first pullback to its POC + 15m close back, target 2R"
+   "description": "Fade a 2-sigma VWAP stretch in London or New York, target VWAP"
   }
  ]
 }
