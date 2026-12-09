@@ -40,7 +40,7 @@ ROWS, VA = 24, 0.70
 GUIDE = """📌 <b>Bias Flow · how it works (easy)</b>
 
 🌍 <b>Big picture</b> · Daily + news + crowd (🧭 Compass card 13:15 · 19:15)
-📐 <b>Bias</b> · D + H4 + H1 all agree → 🟢 BUY only or 🔴 SELL only. Not all agree → no trade.
+📐 <b>Bias</b> · D + H4 + H1 all agree → 🟢 BUY only or 🔴 SELL only. Not all agree → no trade.\n⚡ H1 turns on the 15m close (no waiting for the hour) · 🏃 Late = price already ran: don't chase.\n🔎 WHY THIS BUY/SELL setups with the bias are posted here too.
 🎯 <b>Key</b> · 15m: previous session POC (deep: VAL for BUY · VAH for SELL)
 ⚡ <b>Trigger</b> · 5m, only after 👀: $ swept → strong candle (CISD) → enter in the FVG · SL beyond the sweep
 
@@ -73,11 +73,13 @@ def closed_tf(df, rule, span, now):
     return d[d.index + span <= now]
 
 
-def trend(d):
-    """(state 'bull'/'bear'/None, time the state began = close time of the breaking candle) from closed candles."""
+def trend(d, live=None):
+    """(state 'bull'/'bear'/None, index the state began, swing level that was broken) from closed candles.
+    live = the newest 15m close: owner, 9 Dec 2026 "flexible, not late" -> a 15m close beyond the last confirmed swing
+    flips the state before the bigger candle closes (index -1 = flipped now, on the live close)."""
     h, l, c = d["High"].to_numpy(), d["Low"].to_numpy(), d["Close"].to_numpy()
     sh = sl = None
-    state, since = None, None
+    state, since, lvl = None, None, None
     for j in range(len(d)):
         k = j - PIVOT                       # the pivot at k is confirmed once bar k+3 has closed
         if k >= PIVOT:
@@ -87,16 +89,24 @@ def trend(d):
                 sl = l[k]
         new = "bull" if sh is not None and c[j] > sh else "bear" if sl is not None and c[j] < sl else state
         if new != state:
-            state, since = new, j
-    return state, since
+            state, since, lvl = new, j, sh if new == "bull" else sl
+    if live is not None:
+        new = "bull" if sh is not None and live > sh else "bear" if sl is not None and live < sl else state
+        if new != state:
+            state, since, lvl = new, -1, sh if new == "bull" else sl
+    return state, since, lvl
 
 
-def trends(df, now):
+def trends(df, now, live_h1=True):
     out = {}
+    d15 = closed_tf(df, "15m", pd.Timedelta(minutes=15), now)
     for name, rule, span in TFS:
         d = closed_tf(df, rule, span, now)
-        st, j = trend(d)
-        out[name] = {"state": st, "since": float(d.index[j].timestamp()) if j is not None else None}
+        live = float(d15["Close"].iloc[-1]) if (live_h1 and name == "H1" and len(d15)) else None
+        st, j, lvl = trend(d, live)
+        t = (float((d15.index[-1] + pd.Timedelta(minutes=15)).timestamp()) if j == -1 else
+             float(d.index[j].timestamp()) if j is not None else None)
+        out[name] = {"state": st, "since": t, "level": float(lvl) if lvl is not None else None}
     return out
 
 
@@ -238,7 +248,20 @@ def key_line(side, vp, pnm):
     return f"🎯 Key (15m): <b>{vp['poc']:,.2f}</b> {pnm} POC · deep {deep:,.2f} {'VAL' if side == 'BUY' else 'VAH'}"
 
 
-def bias_post(side, tr, price, vp, pnm):
+def late_line(side, tr, price, atr_h1):
+    """Owner, 9 Dec 2026: no alert that arrives after the move. If price is already more than 1 x ATR(H1) past the
+    H1 swing that turned, say so: don't chase, wait for the pullback."""
+    lvl = tr["H1"].get("level")
+    if not lvl or not atr_h1:
+        return None
+    moved = (price - lvl) if side == "BUY" else (lvl - price)
+    if moved <= atr_h1:
+        return None
+    return (f"🏃 <b>Late:</b> already {moved:,.2f} $ ({moved * 10:,.0f} pips) past the turn {lvl:,.2f} · don't chase · "
+            f"wait for the pullback to the key · 🇰🇭 យឺតហើយ កុំដេញ · រង់ចាំថយមកវិញ")
+
+
+def bias_post(side, tr, price, vp, pnm, atr_h1=None):
     other = "SELL" if side == "BUY" else "BUY"
     lines = [f"{'🟢' if side == 'BUY' else '🔴'} <b>BIAS {side} · D + H4 + H1 agree</b>", big_line(tr)[1],
              f"Look only for {side} at the key level · never {other} today.",
@@ -247,6 +270,9 @@ def bias_post(side, tr, price, vp, pnm):
     k = key_line(side, vp, pnm)
     if k:
         lines.append(k)
+    late = late_line(side, tr, price, atr_h1)
+    if late:
+        lines.append(late)
     lines += ["⛔ Don't chase. In a killzone at the level → 👀 Get ready → 5m.",
               "<i>Reminder, not a signal · you decide</i>"]
     return "\n".join(lines)
@@ -365,7 +391,9 @@ def main(dry=False, df=None, now=None):
                 print("bias flow: same alert within 2h: not re-posted")
             elif cur or was:
                 pv = vp.get(pnm) if pnm else None
-                mid = send(bias_post(cur, tr, price, pv, pnm) if cur else pause_post(was, tr, price))
+                h1c = closed_tf(df, "1H", pd.Timedelta(hours=1), now)
+                atr_h1 = float((h1c["High"] - h1c["Low"]).tail(14).mean()) if len(h1c) >= 14 else None
+                mid = send(bias_post(cur, tr, price, pv, pnm, atr_h1) if cur else pause_post(was, tr, price))
                 if not mid and not dry:
                     print("bias flow: post failed, will retry next cycle"); return
                 st["last_dir"] = dict(last, **{key: last15})

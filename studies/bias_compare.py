@@ -24,6 +24,24 @@ st = {}
 for name, rule, span in bf.TFS:
     s = tf_series(df, rule, span)
     st[name] = s.reindex(s.index.union(end15)).ffill().reindex(end15)
+# live H1: a 15m close beyond the last CONFIRMED H1 swing flips H1 before the hour closes (biasflow.trend live=)
+h1 = ict.resample(df, "1H")
+hh, hl = h1["High"].to_numpy(), h1["Low"].to_numpy()
+P = bf.PIVOT
+shs, sls, sh, sl = [], [], np.nan, np.nan
+for j in range(len(h1)):
+    k = j - P
+    if k >= P:
+        if hh[k] == hh[k - P:k + P + 1].max():
+            sh = hh[k]
+        if hl[k] == hl[k - P:k + P + 1].min():
+            sl = hl[k]
+    shs.append(sh); sls.append(sl)
+known = h1.index + pd.Timedelta(hours=1)
+SH = pd.Series(shs, index=known).reindex(known.union(end15)).ffill().reindex(end15)
+SL = pd.Series(sls, index=known).reindex(known.union(end15)).ffill().reindex(end15)
+c15 = pd.Series(d15["Close"].to_numpy(), index=end15)
+st["H1L"] = pd.Series(np.where(c15 > SH, "bull", np.where(c15 < SL, "bear", st["H1"].astype(object))), index=end15)
 dd = ict.resample(df, "D")
 wk = dd.resample("W-FRI").agg(ict.AGG).dropna()          # week ends Friday; known after Friday's daily close
 ws = pd.Series(states(wk), index=dd.resample("W-FRI").apply(lambda x: x.index[-1] if len(x) else pd.NaT)["Close"].reindex(wk.index).values)
@@ -32,7 +50,7 @@ st["W"] = ws[~ws.index.isna()].reindex(ws.index.union(end15)).ffill().reindex(en
 atr = (d15["High"] - d15["Low"]).rolling(14).mean()
 close = d15["Close"]
 DEFS = {"D+H4 (live now)": ["D", "H4"], "H4+H1 (your idea)": ["H4", "H1"], "W+D+H4": ["W", "D", "H4"],
-        "D+H4+H1": ["D", "H4", "H1"], "W+D": ["W", "D"], "H4 only": ["H4"]}
+        "D+H4+H1": ["D", "H4", "H1"], "D+H4+H1 live (new)": ["D", "H4", "H1L"], "W+D": ["W", "D"], "H4 only": ["H4"]}
 rows = []
 for t in end15:
     lt = t.tz_convert(bf.ICT)

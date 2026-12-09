@@ -697,7 +697,15 @@ def _send(idea, side, sg, entry, stop, tp1, tp2, t15, p, why=None):
             f"🛑 Wrong if price closes {'below' if bull else 'above'} {fmt(stop)} · 🎯 TP1 {fmt(tp1)} → TP2 {fmt(tp2)}",
             (f"<a href=\"{sl}\">📈 Signal</a>" if sl else None) and ((f"<a href=\"{sl}\">📈 Signal</a>") + (f" · <a href=\"{link}\">📊 Analysis</a>" if link else "")),
         ] if x)
-        send(recap, "Setup reason")
+        # owner, 9 Dec 2026: setups WITH the Bias Flow bias go to 🧭 Alerts (never one against it: no BUY/SELL clash)
+        try:
+            bias = json.load(open("biasflow_state.json")).get("bias")
+        except Exception:
+            bias = None
+        if bias == side:
+            send(f"📐 <b>With the bias ({bias})</b> · D + H4 + H1 agree\n" + recap, "bias flow")
+        else:
+            send(recap, "Setup reason")
     except Exception as e:
         print("setup recap failed:", e)
     return mid

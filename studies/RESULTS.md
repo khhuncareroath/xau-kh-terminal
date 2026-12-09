@@ -586,3 +586,10 @@ Verdict: the big-trend side is a mild help ("don't fight the trend"), not a timi
 Built (owner: "best version, no alert that says buy then sell"): bias = D+H4+H1. Posts only when the bias starts
 (🟢/🔴), pauses (⏸ H1 pullback, D+H4 still hold: never the other way) or ends (⛔). 👀 Get ready only with the bias
 and only if that killzone's 🧭 Compass did not say stay out. Replay 23 Nov–5 Dec: 3 bias posts, 4 pauses, 0 flips.
+
+### Live H1 (turns on the 15m close) · 9 Dec 2026
+Owner: "15m and 1h work, make it flexible, not after the price already moved". H1 now flips when a 15m close breaks the
+last confirmed H1 swing (no wait for the hour). studies/bias_compare.py: D+H4+H1 live = right 56% (4h) / 57% (24h),
++1.38 ATR (older +1.74 / newest +0.48), 0.1 flips/week vs closed-H1 56% / 56%, +1.40. Same quality, earlier. Kept.
+Bias posts add 🏃 Late when price is already > 1 x ATR(H1) past the swing that turned (don't chase).
+"WHY THIS BUY/SELL" setup reasons that match the bias now go to 🧭 Alerts; against the bias they stay in Setup reason.
