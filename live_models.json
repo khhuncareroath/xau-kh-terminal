@@ -1,6 +1,41 @@
 {
- "time": "2026-12-10 06:40 UTC",
- "last_bar": "2026-12-10 01:35:00-05:00",
- "price": 3774.14,
- "signals": []
+ "time": "2026-12-10 06:50 UTC",
+ "last_bar": "2026-12-10 01:45:00-05:00",
+ "price": 3782.52,
+ "signals": [
+  {
+   "entry": 3782.52,
+   "dir": "bull",
+   "stop": 3771.85,
+   "target": 3798.51,
+   "trigger_time": "2026-12-10 02:05:00-05:00",
+   "model": "sweep_htf",
+   "rr": 1.5,
+   "proven": false,
+   "backtest": {
+    "trades": 277,
+    "win_rate_pct": 43,
+    "avg_R": 0.022
+   },
+   "description": "Sweep + structure shift, only with the 4H and Daily trend, market entry, 1.5R target"
+  },
+  {
+   "entry": 3776.53,
+   "dir": "bull",
+   "stop": 3765.0,
+   "target": 3834.31,
+   "tp1": 3788.05,
+   "part": 0.5,
+   "trigger_time": "2026-12-10 01:45:00-05:00",
+   "model": "range_extreme",
+   "rr": 5.01,
+   "proven": false,
+   "backtest": {
+    "trades": 62,
+    "win_rate_pct": 60,
+    "avg_R": 0.182
+   },
+   "description": "Day Range extreme: stretched 3 steps against the 4H trend, 15m close back, target the day open"
+  }
+ ]
 }
