@@ -1,6 +1,68 @@
 {
- "time": "2026-12-10 22:05 UTC",
- "last_bar": "2026-12-10 17:00:00-05:00",
- "price": 3683.59,
- "signals": []
+ "time": "2026-12-10 22:15 UTC",
+ "last_bar": "2026-12-10 17:10:00-05:00",
+ "price": 3683.69,
+ "signals": [
+  {
+   "entry": 3683.69,
+   "dir": "bear",
+   "stop": 3785.35,
+   "target": 3378.7,
+   "trigger_time": "2026-12-10 17:15:00-05:00",
+   "model": "trend_breakout",
+   "rr": 3.0,
+   "proven": true,
+   "backtest": {
+    "trades": 99,
+    "win_rate_pct": 43,
+    "avg_R": 0.347
+   },
+   "description": "4H trend following: close beyond the 1-week high or low, stop 2 x 4H ATR, 3R target",
+   "day_used": 1.69,
+   "efficiency": 0.215,
+   "close_loc": 0.956
+  },
+  {
+   "entry": 3683.69,
+   "dir": "bear",
+   "stop": 3707.63,
+   "target": 3611.85,
+   "tp1": 3665.73,
+   "part": 0.5,
+   "trigger_time": "2026-12-10 17:15:00-05:00",
+   "model": "trend_tight",
+   "rr": 3.0,
+   "proven": true,
+   "backtest": {
+    "trades": 186,
+    "win_rate_pct": 68,
+    "avg_R": 0.286
+   },
+   "description": "4H trend following with a tight 0.65% stop: half profit at 0.75R with the stop moved to entry, rest to 3R",
+   "day_used": 1.69,
+   "efficiency": 0.215,
+   "close_loc": 0.956
+  },
+  {
+   "entry": 3683.69,
+   "dir": "bear",
+   "stop": 3703.95,
+   "target": 3622.91,
+   "tp1": 3663.43,
+   "part": 0.5,
+   "trigger_time": "2026-12-10 17:15:00-05:00",
+   "model": "trend_intraday",
+   "rr": 3.0,
+   "proven": true,
+   "backtest": {
+    "trades": 226,
+    "win_rate_pct": 60,
+    "avg_R": 0.214
+   },
+   "description": "4H breakout traded intraday: SL 0.55%, half at 1R then stop to entry, rest to 3R, closed within 12 hours",
+   "day_used": 1.69,
+   "efficiency": 0.215,
+   "close_loc": 0.956
+  }
+ ]
 }
