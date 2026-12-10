@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-10 04:15 UTC",
-  "price": 3785.59,
-  "last_bar": "2026-12-09 23:10:00-05:00",
-  "atr_5m": 5.88,
+  "time": "2026-12-10 04:25 UTC",
+  "price": 3789.43,
+  "last_bar": "2026-12-09 23:20:00-05:00",
+  "atr_5m": 5.63,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -37,23 +37,9 @@
           "hi": 3765.91,
           "status": "tested",
           "time": "2026-12-09 21:10:00-05:00"
-        },
-        {
-          "dir": "bear",
-          "lo": 3784.44,
-          "hi": 3788.56,
-          "status": "tested",
-          "time": "2026-12-09 22:40:00-05:00"
         }
       ],
       "fvgs": [
-        {
-          "dir": "bull",
-          "lo": 3780.95,
-          "hi": 3784.65,
-          "status": "open",
-          "time": "2026-12-09 23:05:00-05:00"
-        },
         {
           "dir": "bear",
           "lo": 3788.88,
@@ -63,10 +49,17 @@
         },
         {
           "dir": "bull",
-          "lo": 3776.01,
-          "hi": 3780.01,
+          "lo": 3780.95,
+          "hi": 3784.65,
           "status": "partial",
-          "time": "2026-12-09 21:50:00-05:00"
+          "time": "2026-12-09 23:05:00-05:00"
+        },
+        {
+          "dir": "bear",
+          "lo": 3797.83,
+          "hi": 3802.76,
+          "status": "open",
+          "time": "2026-12-09 20:10:00-05:00"
         }
       ]
     },
@@ -298,13 +291,6 @@
   "sweeps": [
     {
       "side": "buy-side",
-      "level": 3785.59,
-      "name": "London high",
-      "extreme": 3787.73531,
-      "time": "2026-12-09 15:35:00-05:00"
-    },
-    {
-      "side": "buy-side",
       "level": 3816.79,
       "name": "1H swing high",
       "extreme": 3819.24524,
@@ -316,22 +302,44 @@
       "name": "1H swing high",
       "extreme": 3837.1513,
       "time": "2026-12-09 15:45:00-05:00"
+    },
+    {
+      "side": "sell-side",
+      "level": 3757.16,
+      "name": "1H swing low",
+      "extreme": 3755.02234,
+      "time": "2026-12-09 20:45:00-05:00"
     }
   ],
   "setup": {
-    "stage": 4,
-    "label": "Idea void: price took out the sweep extreme",
-    "dir": "bear",
+    "stage": 2,
+    "label": "Shift confirmed, waiting for the retest",
+    "dir": "bull",
+    "zone": [
+      3758.83,
+      3765.91
+    ],
+    "entry": 3762.37,
+    "stop": 3753.33,
+    "target": 3776.27,
+    "rr": 1.54,
     "reasons": [
-      "1H swing high at 3823.65 was swept and price closed back inside (buy-side liquidity taken).",
-      "Price closed beyond 3833.03: a bear structure shift right after the sweep."
-    ]
+      "1H swing low at 3757.16 was swept and price closed back inside (sell-side liquidity taken).",
+      "Price closed beyond 3768.13: a bull structure shift right after the sweep.",
+      "Retest zone: order block 3758.83-3765.91.",
+      "1H structure is bull: agrees."
+    ],
+    "sweep_time": "2026-12-09 20:45:00-05:00",
+    "shift_time": "2026-12-09 21:30:00-05:00",
+    "sweep_extreme": 3755.02,
+    "sweep_name": "1H swing low",
+    "displacement": true,
+    "risk_atr": 1.61,
+    "note": "Idea to confirm with your own entry model, not a signal."
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-09 18:15",
-      "12-09 18:20",
       "12-09 18:25",
       "12-09 18:30",
       "12-09 18:35",
@@ -389,11 +397,11 @@
       "12-09 22:55",
       "12-09 23:00",
       "12-09 23:05",
-      "12-09 23:10"
+      "12-09 23:10",
+      "12-09 23:15",
+      "12-09 23:20"
     ],
     "ts": [
-      1796858100,
-      1796858400,
       1796858700,
       1796859000,
       1796859300,
@@ -451,23 +459,11 @@
       1796874900,
       1796875200,
       1796875500,
-      1796875800
+      1796875800,
+      1796876100,
+      1796876400
     ],
     "candles": [
-      [
-        3818.6,
-        3824.44,
-        3815.59,
-        3823.93,
-        445.0
-      ],
-      [
-        3823.14,
-        3832.61,
-        3823.14,
-        3829.87,
-        477.0
-      ],
       [
         3829.89,
         3832.59,
@@ -865,19 +861,31 @@
         3786.3,
         3777.86,
         3784.09,
-        0.0
+        257.0
       ],
       [
         3784.65,
         3787.16,
         3784.65,
         3785.59,
-        355.0
+        111.0
+      ],
+      [
+        3785.41,
+        3787.28,
+        3783.35,
+        3787.16,
+        0.0
+      ],
+      [
+        3786.95,
+        3790.46,
+        3785.07,
+        3789.43,
+        330.0
       ]
     ],
     "vwap": [
-      3819.52,
-      3822.12,
       3823.2,
       3824.45,
       3827.55,
@@ -934,12 +942,12 @@
       3791.4,
       3791.26,
       3791.06,
-      3791.06,
-      3791.0
+      3790.99,
+      3790.97,
+      3790.97,
+      3790.94
     ],
     "sd": [
-      1.49,
-      4.28,
       4.75,
       5.2,
       7.27,
@@ -996,10 +1004,27 @@
       24.25,
       24.14,
       24.01,
-      24.01,
-      23.87
+      23.92,
+      23.88,
+      23.88,
+      23.74
     ],
-    "marks": {}
+    "marks": {
+      "sweep": {
+        "price": 3757.16,
+        "i": 28
+      },
+      "mss": {
+        "level": 3768.13,
+        "i": 37
+      },
+      "zone": {
+        "lo": 3758.83,
+        "hi": 3765.91,
+        "kind": "ob",
+        "i": 33
+      }
+    }
   },
   "disclaimer": "Mechanical analysis ideas, not signals or advice."
 }
