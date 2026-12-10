@@ -1,30 +1,32 @@
 {
-  "time": "2026-12-10 05:15 UTC",
-  "ok": true,
-  "data_source": "spot",
+  "time": "2026-12-10 05:30 UTC",
+  "ok": false,
+  "data_source": "futures",
   "market_open": true,
   "job": "success",
-  "problems": [],
+  "problems": [
+    "spot prices unavailable, using delayed futures instead (The read operation timed out)"
+  ],
   "files": {
     "ict.json": {
-      "age_min": 1
+      "age_min": 3
     },
     "confluence.json": {
-      "age_min": 1
+      "age_min": 3
     },
     "levels.json": {
-      "age_min": 1
+      "age_min": 4
     },
     "quality.json": {
-      "age_min": 1
+      "age_min": 2
     },
     "macro.json": {
-      "age_min": 1
+      "age_min": 2
     },
     "news.json": {
-      "age_min": 131
+      "age_min": 145
     }
   },
-  "last_alert": 1793664893.3216524,
-  "alerting": false
+  "last_alert": 1796880279.0730195,
+  "alerting": true
 }
