@@ -1,19 +1,24 @@
 {
-  "time": "2026-12-17 14:15 UTC",
-  "price": 3669.03,
-  "atr_5m": 6.69,
+  "time": "2026-12-17 14:25 UTC",
+  "price": 3671.28,
+  "atr_5m": 5.96,
   "zones": [
     {
-      "low": 3698.55,
+      "low": 3697.18,
       "high": 3707.15,
-      "mid": 3702.85,
-      "score": 9.0,
-      "rating": "B",
+      "mid": 3702.16,
+      "score": 13.0,
+      "rating": "A",
       "families": [
         "ICT PD array",
-        "ICT liquidity"
+        "ICT liquidity",
+        "ICT session liquidity"
       ],
       "sources": [
+        {
+          "name": "New York high",
+          "price": 3697.68
+        },
         {
           "name": "15m bear FVG",
           "price": 3699.05
@@ -28,18 +33,18 @@
         }
       ],
       "role": "resistance",
-      "distance": 33.82,
+      "distance": 30.88,
       "location": "premium",
       "reasons": [
-        "3 level(s) agree across 2 source type(s): 15m bear FVG 3699.05, 15m bear FVG 3704.75, Prev day high 3706.65",
+        "4 level(s) agree across 3 source type(s): New York high 3697.68, 15m bear FVG 3699.05, 15m bear FVG 3704.75, Prev day high 3706.65",
         "Zone sits in the premium half of yesterday's range.",
         "Fair value gap: a spot price moved through too fast; it often returns to rebalance before continuing."
       ]
     },
     {
-      "low": 3684.78,
-      "high": 3698.18,
-      "mid": 3691.48,
+      "low": 3684.72,
+      "high": 3693.42,
+      "mid": 3689.07,
       "score": 13.0,
       "rating": "A",
       "families": [
@@ -49,12 +54,12 @@
       ],
       "sources": [
         {
-          "name": "Asia high",
-          "price": 3685.28
+          "name": "VWAP +1s",
+          "price": 3685.22
         },
         {
-          "name": "VWAP +1s",
-          "price": 3685.49
+          "name": "Asia high",
+          "price": 3685.28
         },
         {
           "name": "15m bear OB",
@@ -66,28 +71,24 @@
         },
         {
           "name": "VWAP +2s",
-          "price": 3693.14
-        },
-        {
-          "name": "New York high",
-          "price": 3697.68
+          "price": 3692.92
         }
       ],
       "role": "resistance",
-      "distance": 22.45,
+      "distance": 17.79,
       "location": "premium",
       "reasons": [
-        "6 level(s) agree across 3 source type(s): Asia high 3685.28, VWAP +1s 3685.49, 15m bear OB 3686.83, London high 3687.32, VWAP +2s 3693.14, New York high 3697.68",
+        "5 level(s) agree across 3 source type(s): VWAP +1s 3685.22, Asia high 3685.28, 15m bear OB 3686.83, London high 3687.32, VWAP +2s 3692.92",
         "Zone sits in the premium half of yesterday's range.",
         "VWAP 2-sigma band: statistically stretched, so mean reversion toward VWAP is common but not guaranteed.",
         "Order block: the last opposite candle before a move that broke structure; price often reacts when it returns.",
-        "London high was just swept (swept above, closed back below), which strengthens this zone."
+        "Asia high was just swept (swept above, closed back below), which strengthens this zone."
       ]
     },
     {
-      "low": 3669.69,
-      "high": 3678.34,
-      "mid": 3674.02,
+      "low": 3669.32,
+      "high": 3678.02,
+      "mid": 3673.67,
       "score": 14.5,
       "rating": "A",
       "families": [
@@ -99,7 +100,7 @@
       "sources": [
         {
           "name": "VWAP -1s",
-          "price": 3670.19
+          "price": 3669.82
         },
         {
           "name": "London low",
@@ -107,7 +108,7 @@
         },
         {
           "name": "5m bear FVG",
-          "price": 3670.84
+          "price": 3671.05
         },
         {
           "name": "Midnight open",
@@ -115,23 +116,24 @@
         },
         {
           "name": "VWAP",
-          "price": 3677.84
+          "price": 3677.52
         }
       ],
-      "role": "resistance",
-      "distance": 4.99,
+      "role": "price inside zone",
+      "distance": 2.39,
       "location": "premium",
       "reasons": [
-        "5 level(s) agree across 4 source type(s): VWAP -1s 3670.19, London low 3670.68, 5m bear FVG 3670.84, Midnight open 3676.8, VWAP 3677.84",
+        "5 level(s) agree across 4 source type(s): VWAP -1s 3669.82, London low 3670.68, 5m bear FVG 3671.05, Midnight open 3676.8, VWAP 3677.52",
         "Zone sits in the premium half of yesterday's range.",
-        "Fair value gap: a spot price moved through too fast; it often returns to rebalance before continuing."
+        "Fair value gap: a spot price moved through too fast; it often returns to rebalance before continuing.",
+        "London low was just swept (swept below, closed back above), which strengthens this zone."
       ]
     },
     {
-      "low": 3653.51,
+      "low": 3652.48,
       "high": 3664.51,
-      "mid": 3659.01,
-      "score": 20.5,
+      "mid": 3658.49,
+      "score": 22.5,
       "rating": "A",
       "families": [
         "ICT PD array",
@@ -141,6 +143,10 @@
         "Volume profile"
       ],
       "sources": [
+        {
+          "name": "Asia low",
+          "price": 3652.98
+        },
         {
           "name": "Prev day close",
           "price": 3654.01
@@ -163,7 +169,7 @@
         },
         {
           "name": "VWAP -2s",
-          "price": 3662.54
+          "price": 3662.12
         },
         {
           "name": "5m bull FVG",
@@ -175,10 +181,10 @@
         }
       ],
       "role": "support",
-      "distance": -10.02,
+      "distance": -12.79,
       "location": "discount",
       "reasons": [
-        "8 level(s) agree across 5 source type(s): Prev day close 3654.01, 5m bull FVG 3657.26, 15m bull FVG 3659.65, Prev VAH 3661.37, 1H bull OB 3661.97, VWAP -2s 3662.54, 5m bull FVG 3663.51, New York low 3664.01",
+        "9 level(s) agree across 5 source type(s): Asia low 3652.98, Prev day close 3654.01, 5m bull FVG 3657.26, 15m bull FVG 3659.65, Prev VAH 3661.37, 1H bull OB 3661.97, VWAP -2s 3662.12, 5m bull FVG 3663.51, New York low 3664.01",
         "Zone sits in the discount half of yesterday's range.",
         "Value-area edge: acceptance beyond it can start a trend, rejection often sends price back through value.",
         "VWAP 2-sigma band: statistically stretched, so mean reversion toward VWAP is common but not guaranteed.",
@@ -188,13 +194,12 @@
     },
     {
       "low": 3640.1,
-      "high": 3653.48,
-      "mid": 3646.79,
-      "score": 15.0,
-      "rating": "A",
+      "high": 3649.94,
+      "mid": 3645.02,
+      "score": 11.0,
+      "rating": "B",
       "families": [
         "ICT PD array",
-        "ICT session liquidity",
         "Volume profile"
       ],
       "sources": [
@@ -209,17 +214,13 @@
         {
           "name": "1H bull FVG",
           "price": 3649.44
-        },
-        {
-          "name": "Asia low",
-          "price": 3652.98
         }
       ],
       "role": "support",
-      "distance": -22.24,
+      "distance": -26.26,
       "location": "discount",
       "reasons": [
-        "4 level(s) agree across 3 source type(s): 1H bull FVG 3640.6, Prev POC 3640.75, 1H bull FVG 3649.44, Asia low 3652.98",
+        "3 level(s) agree across 2 source type(s): 1H bull FVG 3640.6, Prev POC 3640.75, 1H bull FVG 3649.44",
         "Zone sits in the discount half of yesterday's range.",
         "POC = the price with the most traded volume; price is often pulled back to it.",
         "Fair value gap: a spot price moved through too fast; it often returns to rebalance before continuing."
@@ -251,7 +252,7 @@
         }
       ],
       "role": "support",
-      "distance": -53.31,
+      "distance": -55.56,
       "location": "discount",
       "reasons": [
         "3 level(s) agree across 3 source type(s): Prev day low 3613.89, Prev VAL 3615.79, 1H bull FVG 3617.55",
@@ -263,14 +264,20 @@
   ],
   "sweeps": [
     {
-      "level": "London high",
-      "price": 3687.32,
-      "type": "swept above, closed back below",
-      "meaning": "buy-side liquidity was taken; bearish if structure shifts down"
+      "level": "London low",
+      "price": 3670.68,
+      "type": "swept below, closed back above",
+      "meaning": "sell-side liquidity was taken; bullish if structure shifts up"
     },
     {
       "level": "Asia high",
       "price": 3685.28,
+      "type": "swept above, closed back below",
+      "meaning": "buy-side liquidity was taken; bearish if structure shifts down"
+    },
+    {
+      "level": "London high",
+      "price": 3687.32,
       "type": "swept above, closed back below",
       "meaning": "buy-side liquidity was taken; bearish if structure shifts down"
     }
@@ -296,27 +303,27 @@
   ],
   "playbooks": [
     {
-      "zone": "3653.51-3664.51",
+      "zone": "3652.48-3664.51",
       "rating": "A",
-      "text": "IF price trades into 3653.51-3664.51 and rejects it (a sweep below that closes back above), look for longs toward 3674.02. Idea is invalid on a 5m close below 3646.82.",
+      "text": "IF price trades into 3652.48-3664.51 and rejects it (a sweep below that closes back above), look for longs toward 3673.67. Idea is invalid on a 5m close below 3646.52.",
       "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
     },
     {
-      "zone": "3640.1-3653.48",
+      "zone": "3613.39-3618.05",
       "rating": "A",
-      "text": "IF price trades into 3640.1-3653.48 and rejects it (a sweep below that closes back above), look for longs toward 3674.02. Idea is invalid on a 5m close below 3633.41.",
+      "text": "IF price trades into 3613.39-3618.05 and rejects it (a sweep below that closes back above), look for longs toward 3673.67. Idea is invalid on a 5m close below 3607.43.",
       "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
     },
     {
-      "zone": "3669.69-3678.34",
+      "zone": "3684.72-3693.42",
       "rating": "A",
-      "text": "IF price trades into 3669.69-3678.34 and rejects it (a sweep above that closes back below), look for shorts toward 3659.01. Idea is invalid on a 5m close above 3685.03.",
+      "text": "IF price trades into 3684.72-3693.42 and rejects it (a sweep above that closes back below), look for shorts toward 3658.49. Idea is invalid on a 5m close above 3699.38.",
       "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
     },
     {
-      "zone": "3684.78-3698.18",
+      "zone": "3697.18-3707.15",
       "rating": "A",
-      "text": "IF price trades into 3684.78-3698.18 and rejects it (a sweep above that closes back below), look for shorts toward 3659.01. Idea is invalid on a 5m close above 3704.87.",
+      "text": "IF price trades into 3697.18-3707.15 and rejects it (a sweep above that closes back below), look for shorts toward 3658.49. Idea is invalid on a 5m close above 3713.11.",
       "note": "Confirm with your own ICT entry (structure shift, FVG). The setup tracker in ict.json shows the engine's own view."
     }
   ],
