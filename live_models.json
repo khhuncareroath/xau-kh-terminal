@@ -1,6 +1,39 @@
 {
- "time": "2026-12-17 08:55 UTC",
- "last_bar": "2026-12-17 03:50:00-05:00",
- "price": 3682.0,
- "signals": []
+ "time": "2026-12-17 09:05 UTC",
+ "last_bar": "2026-12-17 04:00:00-05:00",
+ "price": 3678.24,
+ "signals": [
+  {
+   "entry": 3678.38,
+   "dir": "bull",
+   "stop": 3668.0,
+   "target": 3693.94,
+   "trigger_time": "2026-12-17 04:00:00-05:00",
+   "model": "vp_shape",
+   "rr": 1.5,
+   "proven": false,
+   "backtest": {
+    "trades": 245,
+    "win_rate_pct": 49,
+    "avg_R": 0.156
+   },
+   "description": "Volume profile shape of the last session (P = buy, b = sell the pullback to the POC), 2R target"
+  },
+  {
+   "entry": 3678.38,
+   "dir": "bull",
+   "stop": 3668.0,
+   "target": 3699.13,
+   "trigger_time": "2026-12-17 04:00:00-05:00",
+   "model": "vp_turn",
+   "rr": 2.0,
+   "proven": false,
+   "backtest": {
+    "trades": 125,
+    "win_rate_pct": 46,
+    "avg_R": 0.236
+   },
+   "description": "\ud83d\udcca VOLUME TURN: last session's volume profile shows a new side in control (4H not agreeing yet); first pullback to its POC + 15m close back, target 2R"
+  }
+ ]
 }
