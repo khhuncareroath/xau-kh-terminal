@@ -1,7 +1,7 @@
 {
-  "time": "2026-12-20 03:01 UTC",
+  "time": "2026-12-20 09:27 UTC",
   "price": 3653.96,
-  "atr_5m": 0.18,
+  "atr_5m": 0.17,
   "zones": [
     {
       "low": 3686.62,
@@ -115,24 +115,20 @@
           "price": 3653.93
         },
         {
+          "name": "London low",
+          "price": 3653.93
+        },
+        {
           "name": "VWAP -1s",
           "price": 3653.93
         },
         {
-          "name": "London high",
-          "price": 3653.95803
-        },
-        {
-          "name": "London low",
-          "price": 3653.95803
-        },
-        {
           "name": "New York high",
-          "price": 3653.95803
+          "price": 3653.95652
         },
         {
           "name": "New York low",
-          "price": 3653.95803
+          "price": 3653.95652
         },
         {
           "name": "Midnight open",
@@ -171,6 +167,10 @@
           "price": 3654.15
         },
         {
+          "name": "London high",
+          "price": 3654.15
+        },
+        {
           "name": "VWAP +2s",
           "price": 3654.23
         },
@@ -191,7 +191,7 @@
       "distance": -0.21,
       "location": "premium",
       "reasons": [
-        "23 level(s) agree across 6 source type(s): Prev day low 3652.57, 5m bull FVG 3653.26, VWAP -2s 3653.83, 15m bear OB 3653.89, Asia low 3653.93, VWAP -1s 3653.93, London high 3653.95803, London low 3653.95803, New York high 3653.95803, New York low 3653.95803, Midnight open 3653.98, Prev VAL 3654.01, VWAP 3654.03, 5m bear OB 3654.03, Prev POC 3654.04, Prev VAH 3654.05, Prev day close 3654.06, VWAP +1s 3654.13, Asia high 3654.15, VWAP +2s 3654.23, Prev day high 3654.62, 1H bear OB 3654.65, 5m bear FVG 3654.93",
+        "23 level(s) agree across 6 source type(s): Prev day low 3652.57, 5m bull FVG 3653.26, VWAP -2s 3653.83, 15m bear OB 3653.89, Asia low 3653.93, London low 3653.93, VWAP -1s 3653.93, New York high 3653.95652, New York low 3653.95652, Midnight open 3653.98, Prev VAL 3654.01, VWAP 3654.03, 5m bear OB 3654.03, Prev POC 3654.04, Prev VAH 3654.05, Prev day close 3654.06, VWAP +1s 3654.13, Asia high 3654.15, London high 3654.15, VWAP +2s 3654.23, Prev day high 3654.62, 1H bear OB 3654.65, 5m bear FVG 3654.93",
         "Zone sits in the premium half of yesterday's range.",
         "POC = the price with the most traded volume; price is often pulled back to it.",
         "Value-area edge: acceptance beyond it can start a trend, rejection often sends price back through value.",
@@ -261,7 +261,9 @@
   "sweeps": [],
   "profile_state": {
     "open": 3653.98,
-    "open_type": "below yesterday's value"
+    "open_type": "below yesterday's value",
+    "rule_80": "Opened outside value, then two 30m closes back inside: the 80% rule says a move toward 3654.05 is common. Treat as an idea to test, not a promise.",
+    "acceptance": "Two 30m closes below VAL 3654.01: sellers accepted lower prices."
   },
   "fast_move_zones": [],
   "playbooks": [],
