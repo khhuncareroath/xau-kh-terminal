@@ -1,20 +1,13 @@
 {
-  "time": "2026-12-22 13:55 UTC",
-  "price": 3580.94,
-  "last_bar": "2026-12-22 08:50:00-05:00",
-  "atr_5m": 5.38,
+  "time": "2026-12-22 14:05 UTC",
+  "price": 3586.07,
+  "last_bar": "2026-12-22 09:00:00-05:00",
+  "atr_5m": 5.15,
   "rules": "current",
   "timeframes": {
     "5m": {
-      "bias": "bear",
+      "bias": "bull",
       "last_events": [
-        {
-          "type": "BOS",
-          "dir": "bull",
-          "level": 3591.37,
-          "time": "2026-12-22 06:15:00-05:00",
-          "displacement": true
-        },
         {
           "type": "MSS",
           "dir": "bear",
@@ -28,6 +21,13 @@
           "level": 3585.36,
           "time": "2026-12-22 07:35:00-05:00",
           "displacement": true
+        },
+        {
+          "type": "MSS",
+          "dir": "bull",
+          "level": 3584.25,
+          "time": "2026-12-22 08:55:00-05:00",
+          "displacement": false
         }
       ],
       "order_blocks": [
@@ -44,22 +44,29 @@
           "hi": 3591.83,
           "status": "tested",
           "time": "2026-12-22 07:20:00-05:00"
+        },
+        {
+          "dir": "bull",
+          "lo": 3578.63,
+          "hi": 3582.33,
+          "status": "tested",
+          "time": "2026-12-22 08:50:00-05:00"
         }
       ],
       "fvgs": [
-        {
-          "dir": "bear",
-          "lo": 3580.12,
-          "hi": 3582.66,
-          "status": "partial",
-          "time": "2026-12-22 07:45:00-05:00"
-        },
         {
           "dir": "bear",
           "lo": 3586.16,
           "hi": 3587.19,
           "status": "partial",
           "time": "2026-12-22 07:35:00-05:00"
+        },
+        {
+          "dir": "bull",
+          "lo": 3582.33,
+          "hi": 3584.28,
+          "status": "open",
+          "time": "2026-12-22 08:55:00-05:00"
         },
         {
           "dir": "bear",
@@ -114,24 +121,24 @@
       "fvgs": [
         {
           "dir": "bear",
-          "lo": 3576.79,
-          "hi": 3582.66,
-          "status": "partial",
-          "time": "2026-12-22 07:45:00-05:00"
-        },
-        {
-          "dir": "bear",
           "lo": 3585.89,
           "hi": 3588.55,
           "status": "partial",
           "time": "2026-12-22 07:30:00-05:00"
         },
         {
-          "dir": "bull",
-          "lo": 3560.73,
-          "hi": 3563.8,
+          "dir": "bear",
+          "lo": 3602.18,
+          "hi": 3604.12,
           "status": "partial",
-          "time": "2026-11-26 06:00:00-05:00"
+          "time": "2026-12-22 01:15:00-05:00"
+        },
+        {
+          "dir": "bear",
+          "lo": 3604.51,
+          "hi": 3610.63,
+          "status": "partial",
+          "time": "2026-12-21 23:00:00-05:00"
         }
       ]
     },
@@ -362,18 +369,34 @@
     }
   ],
   "setup": {
-    "stage": 1,
-    "label": "Sweep happened, waiting for a structure shift",
+    "stage": 2,
+    "label": "Shift confirmed, waiting for the retest",
     "dir": "bull",
+    "zone": [
+      3578.63,
+      3582.33
+    ],
+    "entry": 3580.48,
+    "stop": 3566.06,
+    "target": 3602.12,
+    "rr": 1.5,
     "reasons": [
-      "15m swing low at 3568.1 was swept and price closed back inside (sell-side liquidity taken)."
-    ]
+      "15m swing low at 3568.1 was swept and price closed back inside (sell-side liquidity taken).",
+      "Price closed beyond 3584.25: a bull structure shift right after the sweep.",
+      "Retest zone: order block 3578.63-3582.33.",
+      "1H structure is bear: this goes against it, so treat as lower quality."
+    ],
+    "sweep_time": "2026-12-22 08:05:00-05:00",
+    "shift_time": "2026-12-22 08:55:00-05:00",
+    "sweep_extreme": 3567.61,
+    "sweep_name": "15m swing low",
+    "displacement": false,
+    "risk_atr": 2.8,
+    "note": "Idea to confirm with your own entry model, not a signal."
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-22 03:55",
-      "12-22 04:00",
       "12-22 04:05",
       "12-22 04:10",
       "12-22 04:15",
@@ -431,11 +454,11 @@
       "12-22 08:35",
       "12-22 08:40",
       "12-22 08:45",
-      "12-22 08:50"
+      "12-22 08:50",
+      "12-22 08:55",
+      "12-22 09:00"
     ],
     "ts": [
-      1797929700,
-      1797930000,
       1797930300,
       1797930600,
       1797930900,
@@ -493,23 +516,11 @@
       1797946500,
       1797946800,
       1797947100,
-      1797947400
+      1797947400,
+      1797947700,
+      1797948000
     ],
     "candles": [
-      [
-        3594.87,
-        3601.29,
-        3594.87,
-        3600.82,
-        321.0
-      ],
-      [
-        3599.92,
-        3604.04,
-        3596.99,
-        3597.51,
-        992.0
-      ],
       [
         3598.54,
         3599.32,
@@ -907,19 +918,31 @@
         3583.07,
         3580.37,
         3581.5,
-        0.0
+        329.0
       ],
       [
         3582.33,
         3582.33,
         3578.63,
         3580.94,
-        250.0
+        412.0
+      ],
+      [
+        3580.31,
+        3585.71,
+        3580.31,
+        3585.09,
+        0.0
+      ],
+      [
+        3584.28,
+        3586.91,
+        3584.28,
+        3586.07,
+        259.5
       ]
     ],
     "vwap": [
-      3607.62,
-      3607.38,
       3607.29,
       3607.24,
       3607.1,
@@ -976,12 +999,12 @@
       3598.26,
       3598.1,
       3598.02,
-      3598.02,
-      3597.94
+      3597.92,
+      3597.8,
+      3597.8,
+      3597.74
     ],
     "sd": [
-      10.39,
-      10.33,
       10.33,
       10.34,
       10.35,
@@ -1038,13 +1061,25 @@
       14.69,
       14.71,
       14.72,
-      14.72,
+      14.73,
+      14.75,
+      14.75,
       14.74
     ],
     "marks": {
       "sweep": {
         "price": 3568.1,
-        "i": 50
+        "i": 48
+      },
+      "mss": {
+        "level": 3584.25,
+        "i": 58
+      },
+      "zone": {
+        "lo": 3578.63,
+        "hi": 3582.33,
+        "kind": "ob",
+        "i": 57
       }
     }
   },
