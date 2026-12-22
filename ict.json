@@ -1,20 +1,13 @@
 {
-  "time": "2026-12-22 10:40 UTC",
-  "price": 3589.91,
-  "last_bar": "2026-12-22 05:35:00-05:00",
-  "atr_5m": 3.19,
+  "time": "2026-12-22 10:45 UTC",
+  "price": 3591.36,
+  "last_bar": "2026-12-22 05:40:00-05:00",
+  "atr_5m": 2.9,
   "rules": "current",
   "timeframes": {
     "5m": {
-      "bias": "bear",
+      "bias": "bull",
       "last_events": [
-        {
-          "type": "MSS",
-          "dir": "bear",
-          "level": 3598.1,
-          "time": "2026-12-22 01:40:00-05:00",
-          "displacement": false
-        },
         {
           "type": "BOS",
           "dir": "bear",
@@ -28,6 +21,13 @@
           "level": 3591.84,
           "time": "2026-12-22 04:25:00-05:00",
           "displacement": false
+        },
+        {
+          "type": "MSS",
+          "dir": "bull",
+          "level": 3589.91,
+          "time": "2026-12-22 05:40:00-05:00",
+          "displacement": true
         }
       ],
       "order_blocks": [
@@ -371,16 +371,15 @@
   "setup": {
     "stage": 2,
     "label": "Shift confirmed, no clear retest zone",
-    "dir": "bear",
+    "dir": "bull",
     "reasons": [
-      "15m swing high at 3601.45 was swept and price closed back inside (buy-side liquidity taken).",
-      "Price closed beyond 3591.84: a bear structure shift right after the sweep."
+      "London low at 3587.32 was swept and price closed back inside (sell-side liquidity taken).",
+      "Price closed beyond 3589.91: a bull structure shift right after the sweep."
     ]
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-22 00:40",
       "12-22 00:45",
       "12-22 00:50",
       "12-22 00:55",
@@ -439,10 +438,10 @@
       "12-22 05:20",
       "12-22 05:25",
       "12-22 05:30",
-      "12-22 05:35"
+      "12-22 05:35",
+      "12-22 05:40"
     ],
     "ts": [
-      1797918000,
       1797918300,
       1797918600,
       1797918900,
@@ -501,16 +500,10 @@
       1797934800,
       1797935100,
       1797935400,
-      1797935700
+      1797935700,
+      1797936000
     ],
     "candles": [
-      [
-        3599.99,
-        3602.47,
-        3598.1,
-        3600.33,
-        132.0
-      ],
       [
         3600.36,
         3607.5,
@@ -915,18 +908,24 @@
         3589.63,
         3585.62,
         3589.42,
-        0.0
+        490.0
       ],
       [
         3589.08,
         3590.79,
         3587.37,
         3589.91,
-        282.5
+        0.0
+      ],
+      [
+        3589.97,
+        3591.83,
+        3589.95,
+        3591.36,
+        285.0
       ]
     ],
     "vwap": [
-      3612.53,
       3612.45,
       3612.39,
       3612.34,
@@ -984,11 +983,11 @@
       3605.22,
       3605.11,
       3604.98,
-      3604.98,
-      3604.87
+      3604.77,
+      3604.77,
+      3604.67
     ],
     "sd": [
-      8.72,
       8.72,
       8.71,
       8.7,
@@ -1046,17 +1045,18 @@
       11.3,
       11.37,
       11.44,
-      11.44,
-      11.47
+      11.52,
+      11.52,
+      11.53
     ],
     "marks": {
       "sweep": {
-        "price": 3601.45,
-        "i": 40
+        "price": 3587.32,
+        "i": 51
       },
       "mss": {
-        "level": 3591.84,
-        "i": 45
+        "level": 3589.91,
+        "i": 59
       }
     }
   },
