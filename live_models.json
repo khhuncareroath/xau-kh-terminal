@@ -1,6 +1,44 @@
 {
- "time": "2026-12-22 14:05 UTC",
- "last_bar": "2026-12-22 09:00:00-05:00",
- "price": 3586.07,
- "signals": []
+ "time": "2026-12-22 14:15 UTC",
+ "last_bar": "2026-12-22 09:10:00-05:00",
+ "price": 3592.44,
+ "signals": [
+  {
+   "entry": 3592.44,
+   "dir": "bull",
+   "stop": 3577.01,
+   "target": 3615.59,
+   "trigger_time": "2026-12-22 09:20:00-05:00",
+   "model": "ny_breakout",
+   "rr": 1.5,
+   "proven": false,
+   "backtest": {
+    "trades": 475,
+    "win_rate_pct": 47,
+    "avg_R": 0.048
+   },
+   "description": "New York breakout of the 08:00-08:30 range, stop at the range middle, 1.5R target"
+  },
+  {
+   "entry": 3592.44,
+   "dir": "bear",
+   "stop": 3615.79,
+   "target": 3522.39,
+   "tp1": 3574.93,
+   "part": 0.5,
+   "trigger_time": "2026-12-22 09:15:00-05:00",
+   "model": "trend_tight",
+   "rr": 3.0,
+   "proven": true,
+   "backtest": {
+    "trades": 187,
+    "win_rate_pct": 68,
+    "avg_R": 0.278
+   },
+   "description": "4H trend following with a tight 0.65% stop: half profit at 0.75R with the stop moved to entry, rest to 3R",
+   "day_used": 0.85,
+   "efficiency": 0.369,
+   "close_loc": 0.366
+  }
+ ]
 }
