@@ -1,6 +1,39 @@
 {
- "time": "2026-12-23 14:15 UTC",
- "last_bar": "2026-12-23 09:10:00-05:00",
- "price": 3589.55,
- "signals": []
+ "time": "2026-12-23 14:25 UTC",
+ "last_bar": "2026-12-23 09:20:00-05:00",
+ "price": 3581.72,
+ "signals": [
+  {
+   "entry": 3581.72,
+   "dir": "bear",
+   "stop": 3587.16,
+   "target": 3555.01,
+   "trigger_time": "2026-12-23 09:45:00-05:00",
+   "model": "acceptance",
+   "rr": 4.91,
+   "proven": false,
+   "backtest": {
+    "trades": 324,
+    "win_rate_pct": 40,
+    "avg_R": 0.033
+   },
+   "description": "Volume profile acceptance: two 30m closes beyond yesterday's value, trade the continuation"
+  },
+  {
+   "entry": 3581.72,
+   "dir": "bull",
+   "stop": 3574.08,
+   "target": 3598.66,
+   "trigger_time": "2026-12-23 09:30:00-05:00",
+   "model": "vwap_fade",
+   "rr": 2.21,
+   "proven": false,
+   "backtest": {
+    "trades": 651,
+    "win_rate_pct": 31,
+    "avg_R": -0.153
+   },
+   "description": "Fade a 2-sigma VWAP stretch in London or New York, target VWAP"
+  }
+ ]
 }
