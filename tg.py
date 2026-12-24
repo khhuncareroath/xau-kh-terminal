@@ -75,7 +75,7 @@ def muted(title):
 # (assets/tg.js reads it). Every new post in these sections gets an "📲 Open App" button under it, opening the tab
 # that fits. Replies (TP hit, results under a signal) get no button, so threads stay clean. APP_BUTTON=off removes it.
 APP_LINK = os.environ.get("APP_LINK", "https://t.me/XAUKH066566667_bot/app")
-APP_TABS = {"signals": "today", "fun": "today", "setups": "today", "analysis": "today", "news": "today",
+APP_TABS = {"signals": "today", "fun": "today", "setups": "today", "analysis": "today", "news": "news", "macro": "today",
             "proof": "record"}
 
 

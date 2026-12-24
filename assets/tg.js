@@ -20,11 +20,12 @@
   const home = /(^|\/)(index\.html)?$/.test(location.pathname);
   try {
     const sp = ((W.initDataUnsafe || {}).start_param || "").toLowerCase();
-    const pages = { scaleup: "scaleup.html", journal: "journal.html", challenge: "challenge.html", check: "journal.html#check" };
+    const pages = { journal: "journal.html", challenge: "challenge.html", check: "journal.html#check",
+                    chart: "full.html#chart", record: "full.html#record", guide: "full.html#guide" };
     if (home && sp && !sessionStorage.getItem("xau-start-done")) {
       sessionStorage.setItem("xau-start-done", "1");
       if (pages[sp]) location.replace(pages[sp]);
-      else if (["today", "chart", "record", "guide"].includes(sp)) history.replaceState(null, "", location.pathname + location.search + "#" + sp);
+      else if (["today", "news", "scaleup"].includes(sp)) history.replaceState(null, "", location.pathname + location.search + "#" + sp);
     }
   } catch (e) {}
 
