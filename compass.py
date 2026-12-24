@@ -39,12 +39,15 @@ def _jl(n):
 
 
 def crowd(st):
-    """Retail long % for XAUUSD from Myfxbook (cached 30 min in st). None if unavailable."""
+    """Retail long % for XAUUSD from Myfxbook (cached in st: 1 hour, or 30 min after a
+    failure; the free API allows about 100 requests a day and one reading takes 3). None if unavailable.
+    st["crowd"]["why"] says what went wrong, in fixed words only (this repo is public)."""
     c = st.get("crowd") or {}
-    if time.time() - c.get("t", 0) < 1800:
-        return c.get("long")
-    long_ = None
     em, pw = os.environ.get("MYFXBOOK_EMAIL"), os.environ.get("MYFXBOOK_PASSWORD")
+    login = bool(em and pw)
+    if c.get("login", False) == login and time.time() - c.get("t", 0) < (3500 if c.get("long") is not None else 1800):
+        return c.get("long")
+    long_, why = None, "no login" if not login else "gold not in the answer"
     if em and pw:   # official free API (a free Myfxbook account, GitHub secrets); the session is never stored
         try:
             q = urllib.parse.urlencode({"email": em, "password": pw})
@@ -60,11 +63,13 @@ def crowd(st):
                 except Exception:
                     pass
             else:
+                why = "login refused"
                 print("compass: myfxbook login failed:", str(r.get("message", ""))[:80])
         except Exception as e:
-            print("compass: myfxbook api unavailable:", e)
+            why = "site not reachable"
+            print("compass: myfxbook api unavailable:", type(e).__name__)
         if long_ is not None:
-            st["crowd"] = {"t": time.time(), "long": long_}
+            st["crowd"] = {"t": time.time(), "long": long_, "login": login}
             return long_
     try:
         req = urllib.request.Request(MYFX, headers={"User-Agent": "Mozilla/5.0 (xau-kh-bot)"})
@@ -79,7 +84,7 @@ def crowd(st):
             print("compass: crowd numbers not found on the page")
     except Exception as e:
         print("compass: crowd unavailable:", e)
-    st["crowd"] = {"t": time.time(), "long": long_}
+    st["crowd"] = dict({"t": time.time(), "long": long_, "login": login}, **({"why": why} if long_ is None else {}))
     return long_
 
 

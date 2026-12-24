@@ -412,6 +412,8 @@ def main(dry=False, df=None, now=None):
                 print("bias flow: setup watch", key)
     try:   # 🧭 Compass: one short card 15 min before each killzone
         import compass
+        if not dry:
+            compass.crowd(st)      # hourly, so the app has a fresh number too, not only at the cards
         compass.run(st, send, d15, tr, last15, price, dry=dry)
     except Exception as e:
         print("bias flow: compass failed:", e)
