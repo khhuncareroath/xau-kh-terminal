@@ -48,7 +48,7 @@ SECTIONS = {   # key: (topic name, Telegram icon colour, wanted topic-icon emoji
     "signals":  ("Signals · សញ្ញា", 9367192, ["📈", "🎯", "💰"]),
     "setups":   ("Setup Analysis · វិភាគ Setup", 7322096, ["🔎", "🔍", "💡"]),
     "analysis": ("Analysis · វិភាគ", 7322096, ["📊", "📉", "🔎"]),
-    "news":     ("News Events · ព័ត៌មាន", 16478047, ["📰", "🗞", "⚡"]),
+    "news":     ("Fundamentals & Sentiment", 16478047, ["📰", "🗞", "⚡"]),
     "proof":    ("Proof · លទ្ធផល", 16766590, ["🏆", "✅", "💎"]),
     "learn":    ("Education · មេរៀន", 13338331, ["📚", "🎓", "💡"]),
     "fun":      ("Fun Scalp · លេងសើច", 16478047, ["🎰", "🎲", "🎯"]),
@@ -57,6 +57,17 @@ SECTIONS = {   # key: (topic name, Telegram icon colour, wanted topic-icon emoji
     "crypto":   ("Crypto · គ្រីបតូ", 16749490, ["🪙", "💰", "📈"]),
     "biasflow": ("Bias Flow · Alerts", 7322096, ["🧭"]),   # 🧭 ZENN28-style D/H4/H1/M15 flow reminders (biasflow.py)
 }
+
+# Owner, 24 Dec 2026: these topics are gone. Nothing is posted to them and they are never created again; the engines
+# keep running quietly, so the record files and the app stay alive. brief.py deletes the old topics once.
+# To bring one back: remove its name here.
+RETIRED = {"signals", "setups", "analysis", "proof", "fun", "crypto"}
+
+
+def muted(title):
+    """True when this post belongs to a retired topic (sectioned group only)."""
+    return bool(group_id()) and section_for(title) in RETIRED
+
 
 # ---------------------------------------------------------------- 📲 XAU.KH App (Telegram Mini App, 13 Nov 2026)
 # The website (index.html, GitHub Pages) opens inside Telegram from this link. "?startapp=record" opens the Record tab
@@ -115,7 +126,7 @@ def section_for(title):
         return "learn"
     if "fun scalp" in t:
         return "fun"        # 🎰 gamble-for-fun scalps and their results: their own topic, never in Signals
-    if t in ("breaking", "after the news", "news soon"):
+    if t in ("breaking", "after the news", "news soon", "daily brief"):
         return "news"
     if "proof" in t:
         return "proof"
@@ -165,6 +176,8 @@ def _topics():
 
 def thread_id(key, fresh=False):
     """The topic id for a section, creating (and closing to members) the topic the first time."""
+    if key in RETIRED:
+        return None
     d = _topics()
     if fresh:
         d["topics"].pop(key, None)
@@ -217,7 +230,8 @@ def setup_sections():
     """Creates every section once, in a fixed order, so the group looks complete from day one."""
     if group_id() and os.environ.get("TELEGRAM_TOKEN"):
         for key in SECTIONS:
-            thread_id(key)
+            if key not in RETIRED:
+                thread_id(key)
 
 
 def msg_link(mid, title):
@@ -275,6 +289,9 @@ def _send_tg(method, title, fields, files=None, timeout=20):
 
 def send(text, title="XAU.KH", reply_to=None, silent=False):
     """Sends to Telegram (HTML) and ntfy. Returns the Telegram message_id (or True if only ntfy worked, None if nothing)."""
+    if muted(title):
+        print("retired topic, not posted:", title)
+        return True          # "done", so the caller does not try again every cycle
     tok, topic = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("NTFY_TOPIC")
     chat = group_id() or os.environ.get("TELEGRAM_CHAT_ID")
     mid = None
@@ -309,6 +326,9 @@ def send(text, title="XAU.KH", reply_to=None, silent=False):
 
 def send_photo(path, caption, title="XAU.KH", reply_to=None):
     """Sends a chart image with an HTML caption (Telegram limit: 1024 characters). Returns the message_id or None."""
+    if muted(title):
+        print("retired topic, not posted:", title)
+        return True
     tok = os.environ.get("TELEGRAM_TOKEN")
     chat = group_id() or os.environ.get("TELEGRAM_CHAT_ID")
     if not (tok and chat):
@@ -330,6 +350,9 @@ def send_photo(path, caption, title="XAU.KH", reply_to=None):
 
 def send_document(path, caption, title="XAU.KH", reply_to=None, filename=None):
     """Sends a file (e.g. a lesson PDF) with an HTML caption. Returns the message_id or None."""
+    if muted(title):
+        print("retired topic, not posted:", title)
+        return True
     if not os.environ.get("TELEGRAM_TOKEN") or not (group_id() or os.environ.get("TELEGRAM_CHAT_ID")):
         print(f"document not sent (no Telegram secrets): {path}")
         return None

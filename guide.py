@@ -8,67 +8,35 @@ import urllib.request
 
 from tg import group_id, send, setup_sections
 
-VERSION = "2026-11-12e"
+VERSION = "2026-12-24a"
 STATE = "guide_state.json"
 
 GUIDE = """📌 <b>HOW TO USE XAU.KH · របៀបប្រើ</b>
 
-📊 <b>Analysis</b> (every session): the 4H gives the key levels and the trend; the M15 gives the setup.
-🟢 TARGET BUY / 🔻 TARGET SELL lines · Demand / Supply zones = key levels.
+The group is simple now: no signals, only what helps you decide.
+ក្រុមងាយជាងមុន៖ គ្មានសញ្ញា មានតែអ្វីដែលជួយអ្នកសម្រេចចិត្ត។
 
-✅ <b>SIGNAL</b> (📈 Signals): sent only when a <b>15m candle closes</b> beyond a TARGET line AND the 4H agrees.
-💎 <b>A+</b>: with the 4H trend + 6 of 7 confirmations, or a fresh 4H breakout the same way
-⭐ <b>B+</b>: with the 4H trend + at least 4 of 7 confirmations
-👀 <b>Other side checked</b>: demand / supply / FVG / OB on 15m, 30m, 1H, 4H and Daily. One right in front of the entry = <b>not sent</b>; otherwise TP1 sits just before it.
-📊 2-year replay of these exact rules: ~15 a month, 58% win, +0.15R a trade (A+ and B+ alike)
-📊 <b>A+ · Volume</b>: last session's volume profile shows a new side in control, price pulls back to its POC and a 15m candle closes back. TP 2R. Tested 2 years: ~5 a month, 48% win, +0.26R a trade.
-⏭ Against the 4H trend, too few confirmations or an array in the way: <b>not sent</b> (a short note in 🔎 Setup Analysis)
-🎯 <b>TP1 hit</b>: close half, move SL to entry. Max 2 signals a day, all closed by 24:00 (no trades while you sleep).
-⚡ <b>SCALP</b>: a quick 5m entry on a small dip after a 4H breakout, TP 2R, closes within 3 h. Only in a clean 4H trend. Tested 2 years: ~2–3 a week, 51% win (wins are 2× losses). 💎 = strong breakout.
+📰 <b>Fundamentals &amp; Sentiment</b>: one report a day, plus a card before and after big US news · របាយការណ៍ 1 ក្នុងមួយថ្ងៃ
+🧭 <b>Bias Flow</b>: 2 cards a day, before London and New York · 2 កាតក្នុងមួយថ្ងៃ
+📚 <b>Education</b>: lessons · មេរៀន
+📱 <b>App</b> · 📈 <b>Indicator</b> · 💬 <b>General</b> (chat)
 
-🎰 <b>Fun Scalp</b> (own topic): fast 5m scalps with the 4H, up to 4 a day, any hour, TP1/TP2/TP3 (close ⅓ at each). Two kinds: <b>🔥 QUALITY</b> = clean trend + other side clear, tested ~15 a month, 60% in profit, +0.19R. <b>🎲 CRAZY</b> = choppy market, pure gamble (about break-even or a small loss in testing). Reasons in 🧠 Setup Analysis. <b>Cent account only</b>, counted apart from 📈 Signals.
-🔎 <b>Setup Analysis</b>: why each signal, ✅/❌ checklist.
-🏆 <b>Proof</b> / 📊 Friday report: every result, wins AND losses.
-📰 News in 30 min: no new entries 15 min before and after.
-🎲 <b>News bet</b> (📰 News): the bot's BUY/SELL lean from the fundamentals before big news, with its win/loss record. A gamble, not a signal: tiny size or just watch.
+🤖 <b>/check</b>: gold right now · មើលមាសឥឡូវ
+🎓 <b>/academy</b>: all 45 lessons · <b>/lesson 5</b>: open chapter 5
 
-🔔 <b>Get an alert only for real trades</b>: mute the group, then unmute only 📈 Signals. · បិទសំឡេង group ហើយបើកតែ Signals
-🤖 Type <b>/check</b> anytime: gold right now + what to do · វាយ /check ដើម្បីមើលមាសឥឡូវ
-🎓 <b>/academy</b>: all 45 lessons · <b>/lesson 5</b>: open chapter 5 · មេរៀនទាំងអស់
-
-💡 <b>Small loss = small lot, not a small SL.</b> Risk 0.25–0.5% of your account per trade.
-💰 Every signal shows the $ at SL per 0.01 lot.
-
-🇰🇭 💎 A+ = ល្អបំផុត · ⭐ B+ = ល្អ · ពិនិត្យ Demand/Supply ទិសផ្ទុយ មុនផ្ញើ
-រង់ចាំទៀន 15m បិទ ទើបចូល។ ដល់ TP1 បិទពាក់កណ្ដាល ហើយប្ដូរ SL មកចំណុចចូល។
-កុំចូលមុនព័ត៌មានធំ 15 នាទី។ មិនមែនដំបូន្មានហិរញ្ញវត្ថុទេ។"""
-
-SECTIONS_TEXT = """
-🗂 <b>Sections · ផ្នែក</b>
-📈 Signals: entry cards + Hit TP / SL replies only · សញ្ញាចូល
-🔎 Setup Analysis: why each trade · ហេតុផល
-🎰 Fun Scalp: gamble-for-fun scalps, cent account · លេងសើច
-📊 Analysis: each session, market map · វិភាគ
-📰 News Events: only big news + after-news · ព័ត៌មានធំ
-🏆 Proof: every result, wins AND losses · លទ្ធផលពិត
-📚 Education: guide and lessons · មេរៀន
-💬 General: chat with members · ជជែក
-❗ Rules · 📣 Announcement: from the admin
-"""
-if group_id():   # only in the sectioned group
-    GUIDE = GUIDE.replace("\n\n", "\n" + SECTIONS_TEXT + "\n", 1)
+💡 <b>Small loss = small lot, not a small SL.</b> No new trades 30 min before or after big news.
+កុំចូល 30 នាទី មុន និងក្រោយព័ត៌មានធំ។ មិនមែនដំបូន្មានហិរញ្ញវត្ថុទេ។"""
 
 
-RULES_VERSION = "rules-2026-11-11"   # change ONLY when the rules text changes: the Rules post is then EDITED in place
+RULES_VERSION = "rules-2026-12-24"   # change ONLY when the rules text changes: the Rules post is then EDITED in place
                                     # (silent). Different prefix from VERSION so a guide update can never touch it.
 RULES = """❗ <b>RULES · ច្បាប់ក្រុម</b>
 
 1. Be respectful. No insults, no politics. · គោរពគ្នា
 2. No ads, no links to other groups or brokers. · ហាមផ្សាយពាណិជ្ជកម្ម
 3. ⚠️ Admins <b>never</b> DM you first and never ask for money, passwords or your account. Anyone who does is a scammer. · Admin មិនដែល DM មុនទេ
-4. Signals are education, not financial advice. Risk 0.5–1% per trade, always use SL. · មិនមែនដំបូន្មានហិរញ្ញវត្ថុ
-5. Every result is shown in 🏆 Proof, wins AND losses. · លទ្ធផលពិតទាំងអស់
-6. Chat in 💬 General. The other sections are read-only. · ជជែកនៅ General
+4. Everything here is education, not financial advice. Risk 0.5–1% per trade, always use SL. · មិនមែនដំបូន្មានហិរញ្ញវត្ថុ
+5. Chat in 💬 General. The other sections are read-only. · ជជែកនៅ General
 
 Breaking the rules = removed. · បំពានច្បាប់ = ដកចេញ"""
 

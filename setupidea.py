@@ -703,7 +703,7 @@ def _send(idea, side, sg, entry, stop, tp1, tp2, t15, p, why=None):
         except Exception:
             bias = None
         if bias == side:
-            send(f"📐 <b>With the bias ({bias})</b> · D + H4 + H1 agree\n" + recap, "bias flow")
+            send(f"📐 <b>With the bias ({bias})</b> · D + H4 + H1 agree\n" + recap, "Setup reason")
         else:
             send(recap, "Setup reason")
     except Exception as e:

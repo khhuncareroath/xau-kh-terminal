@@ -15,7 +15,7 @@ prepare), re-reads the fundamentals with fresh data + gold's drift in the last 3
 
 HONEST LABEL: studies/RESULTS.md: "lean before the news" did not pass the 2-year test, and at the release the spread
 widens and stops slip. This is a labelled gamble on fundamentals: tiny size or just watch. The record decides.
-NEWS_BET=off turns it off.
+Off since 24 Dec 2026 (owner: only the important posts). NEWS_BET=on brings it back.
 """
 from engine import closed
 import json
@@ -27,7 +27,7 @@ import pandas as pd
 
 STATE = "newsbet_state.json"
 SL, TP, HOLD_MIN = 15.0, 30.0, 60
-ON = os.environ.get("NEWS_BET", "on") != "off"
+ON = os.environ.get("NEWS_BET", "off") != "off"
 
 
 def jl(n, d):

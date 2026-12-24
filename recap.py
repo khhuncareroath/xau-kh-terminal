@@ -67,4 +67,4 @@ def post(a, summary=None):
     link = msg_link(a.get("msg_id"), "Result")
     if link:
         lines.append(f'👉 <a href="{link}">See the signal</a>')
-    return send("\n".join(lines), "Lesson")
+    return send("\n".join(lines), "Proof")   # recaps of signals: retired with the signals (24 Dec 2026)

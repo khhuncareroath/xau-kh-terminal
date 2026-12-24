@@ -341,6 +341,8 @@ def move_post(st, now):
 
 
 def main():
+    if os.environ.get("BREAKING", "off") != "on":   # owner, 24 Dec 2026: the daily brief replaces headline posts
+        print("breaking: off"); return
     key = (("anthropic", os.environ["ANTHROPIC_API_KEY"]) if os.environ.get("ANTHROPIC_API_KEY") else
            ("gemini", os.environ["GEMINI_API_KEY"]) if os.environ.get("GEMINI_API_KEY") else None)
     st = jl(STATE, {})

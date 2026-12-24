@@ -36,27 +36,23 @@ PAIRS = [("Daily + H4", "D", "H4"), ("H4 + H1", "H4", "H1"), ("H1 + M15", "H1", 
 SESSIONS = [("Asia", 18, 2), ("London", 2, 8), ("New York", 8, 17)]       # New York wall clock, start -> end
 KILLZONES = [("London", (13, 30), (16, 0), "Asia"), ("New York", (19, 30), (22, 30), "London")]   # UTC+7, prev session
 ROWS, VA = 24, 0.70
+ALERTS = os.environ.get("BIAS_ALERTS", "off") == "on"   # owner, 24 Dec 2026: only the 2 Compass cards a day
 
-GUIDE = """📌 <b>Bias Flow · how it works (easy)</b>
+GUIDE = """📌 <b>Bias Flow · how it works</b>
 
-🌍 <b>Big picture</b> · Daily + news + crowd (🧭 Compass card 13:15 · 19:15)
-📐 <b>Bias</b> · D + H4 + H1 all agree → 🟢 BUY only or 🔴 SELL only. Not all agree → no trade.\n⚡ H1 turns on the 15m close (no waiting for the hour) · 🏃 Late = price already ran: don't chase.\n🔎 WHY THIS BUY/SELL setups with the bias are posted here too.
-🎯 <b>Key</b> · 15m: previous session POC (deep: VAL for BUY · VAH for SELL)
-⚡ <b>Trigger</b> · 5m, only after 👀: $ swept → strong candle (CISD) → enter in the FVG · SL beyond the sweep
+🧭 <b>2 cards a day</b>, 15 minutes before London (13:15) and New York (19:15). Nothing else is posted here.
 
-Alerts:
-🟢/🔴 Bias starts · ⏸ Bias paused (H1 pullback: never trade the other way) · ⛔ No bias
-👀 Get ready: price at the key level in a killzone, with the bias
-❌ No reaction, big news within 30 min, or SL too big = <b>no trade</b>
+📐 <b>Bias</b> · Daily + H4 + H1 all agree → BUY only or SELL only. Not all agree → wait or stay out.
+🏛 <b>News</b> · the next big US release, dollar and yields
+😨 <b>Crowd</b> · retail traders and big funds
+✅ / ⏸ / ⛔ · trade that side, wait, or stay out
 
-⏰ Killzones (Cambodia time): London 13:30–16:00 · New York 19:30–22:30
-📊 2-year test: the bias was right 56% of the time (BUY side stronger). Helps you stay on the right side, not a signal.
+⏰ Cambodia time: London 13:30–16:00 · New York 19:30–22:30
+📊 2-year test: the bias was right 56% of the time. It helps you stay on the right side. It is not a signal.
 
-🇰🇭 <b>ងាយៗ</b>
-D + H4 + H1 ដូចគ្នា = ទិស · រកតែទិសនោះ · ⏸ = រង់ចាំ កុំចូលផ្ទុយ
-👀 = តម្លៃមកដល់ POC ក្នុង killzone → បើក 5m: $ swept → CISD → FVG
+🇰🇭 ថ្ងៃមួយ 2 កាត មុន London និង New York។ D + H4 + H1 ដូចគ្នា = រកតែទិសនោះ។ មិនដូចគ្នា = រង់ចាំ។
 
-<i>Alert = reminder, not a signal. The decision is yours · ការអប់រំ មិនមែនដំបូន្មាន</i>"""
+<i>The decision is yours · ការអប់រំ មិនមែនដំបូន្មាន</i>"""
 
 
 # ------------------------------------------------------------------ logic
@@ -393,7 +389,7 @@ def main(dry=False, df=None, now=None):
                 pv = vp.get(pnm) if pnm else None
                 h1c = closed_tf(df, "1H", pd.Timedelta(hours=1), now)
                 atr_h1 = float((h1c["High"] - h1c["Low"]).tail(14).mean()) if len(h1c) >= 14 else None
-                mid = send(bias_post(cur, tr, price, pv, pnm, atr_h1) if cur else pause_post(was, tr, price))
+                mid = not ALERTS or send(bias_post(cur, tr, price, pv, pnm, atr_h1) if cur else pause_post(was, tr, price))
                 if not mid and not dry:
                     print("bias flow: post failed, will retry next cycle"); return
                 st["last_dir"] = dict(last, **{key: last15})
@@ -410,7 +406,7 @@ def main(dry=False, df=None, now=None):
         if verdict != bias:
             print("bias flow: Compass said stay out for", key, ": no Get ready")
         elif key not in st.get("watch", []) and bar["Low"] <= poc <= bar["High"]:
-            mid = send(watch_post(kz, pnm, "ALIGNED BULLISH" if bias == "BUY" else "ALIGNED BEARISH", poc, price, tr))
+            mid = not ALERTS or send(watch_post(kz, pnm, "ALIGNED BULLISH" if bias == "BUY" else "ALIGNED BEARISH", poc, price, tr))
             if mid or dry:
                 st["watch"] = (st.get("watch", []) + [key])[-20:]
                 print("bias flow: setup watch", key)
@@ -425,4 +421,10 @@ def main(dry=False, df=None, now=None):
 
 
 if __name__ == "__main__":
+    if "--dry" not in sys.argv:   # 📰 daily brief + retired topics; run from here so it starts without a runner restart
+        try:
+            import brief
+            brief.main()
+        except Exception as e:
+            print("brief failed:", e)
     main(dry="--dry" in sys.argv)
