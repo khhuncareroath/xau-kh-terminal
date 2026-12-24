@@ -8,7 +8,7 @@ import urllib.request
 
 from tg import group_id, send, setup_sections
 
-VERSION = "2026-12-24a"
+VERSION = "2026-12-24b"
 STATE = "guide_state.json"
 
 GUIDE = """📌 <b>HOW TO USE XAU.KH · របៀបប្រើ</b>
@@ -17,6 +17,7 @@ The group is simple now: no signals, only what helps you decide.
 ក្រុមងាយជាងមុន៖ គ្មានសញ្ញា មានតែអ្វីដែលជួយអ្នកសម្រេចចិត្ត។
 
 📰 <b>Fundamentals &amp; Sentiment</b>: one report a day, plus a card before and after big US news · របាយការណ៍ 1 ក្នុងមួយថ្ងៃ
+🧠 <b>Macro Outlook</b>: the big picture, 1 week to 12 months · ទិដ្ឋភាពធំ 1 សប្ដាហ៍ ដល់ 12 ខែ
 🧭 <b>Bias Flow</b>: 2 cards a day, before London and New York · 2 កាតក្នុងមួយថ្ងៃ
 📚 <b>Education</b>: lessons · មេរៀន
 📱 <b>App</b> · 📈 <b>Indicator</b> · 💬 <b>General</b> (chat)

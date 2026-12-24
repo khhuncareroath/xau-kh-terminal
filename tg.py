@@ -49,6 +49,7 @@ SECTIONS = {   # key: (topic name, Telegram icon colour, wanted topic-icon emoji
     "setups":   ("Setup Analysis · វិភាគ Setup", 7322096, ["🔎", "🔍", "💡"]),
     "analysis": ("Analysis · វិភាគ", 7322096, ["📊", "📉", "🔎"]),
     "news":     ("Fundamentals & Sentiment", 16478047, ["📰", "🗞", "⚡"]),
+    "macro":    ("Macro Outlook", 7322096, ["🧠", "🔮", "📊", "💡"]),   # 1 week to 12+ months (brief.py, macro_card.py)
     "proof":    ("Proof · លទ្ធផល", 16766590, ["🏆", "✅", "💎"]),
     "learn":    ("Education · មេរៀន", 13338331, ["📚", "🎓", "💡"]),
     "fun":      ("Fun Scalp · លេងសើច", 16478047, ["🎰", "🎲", "🎯"]),
@@ -122,6 +123,8 @@ def section_for(title):
         return "biasflow"      # 🧭 Bias Flow · Alerts (biasflow.py): reminders only, never signals
     if t.startswith("crypto") and "proof" not in t:
         return "crypto"        # ₿ BTC map + weekly data (crypto.py); the crypto record still goes to 🏆 Proof
+    if t == "macro outlook":
+        return "macro"
     if t in ("guide", "lesson"):
         return "learn"
     if "fun scalp" in t:

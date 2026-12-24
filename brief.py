@@ -4,6 +4,8 @@
    3 times; errors are kept in brief_state.json ("topic_errors"), e.g. when the bot lacks 'Delete messages'.
 2. Brief: a daily Claude task researches the market and pushes brief.json {"id", "created", "messages": [HTML, ...]}.
    Each message is posted once in the Fundamentals & Sentiment topic, only while it is under 10 hours old.
+3. Outlook: outlook.json {"id", "created", "scores": {...}, "messages": [HTML, ...]} works the same way for the Macro
+   Outlook topic, with a scorecard picture first (macro_card.py does the weighting). Good for 72 hours.
 Called from biasflow.py every cycle. BRIEF=off stops the posting."""
 import json
 import os
@@ -81,12 +83,33 @@ def post(st):
     print("brief: posted", b["id"])
 
 
+def outlook(st):
+    o, s = jl("outlook.json"), st.setdefault("outlook", {})
+    if os.environ.get("BRIEF", "on") == "off" or not o.get("id") or not o.get("messages"):
+        return
+    age = (datetime.now(timezone.utc) - datetime.fromisoformat(o["created"].replace("Z", "+00:00"))).total_seconds() / 3600
+    if s.get("id") != o["id"]:
+        s = st["outlook"] = {"id": o["id"], "sent": []}
+    if len(s["sent"]) > len(o["messages"]) or not -0.5 <= age <= 72:
+        return
+    import macro_card
+    for i in range(len(s["sent"]), len(o["messages"]) + 1):
+        mid = (tg.send_photo(macro_card.make(o, "macro_card.png"), macro_card.caption(o), "Macro Outlook") if i == 0
+               else tg.send(o["messages"][i - 1], "Macro Outlook"))
+        if not mid:
+            print("outlook: post failed, will retry next cycle"); return
+        s["sent"].append(mid)
+        save(st)
+    print("outlook: posted", o["id"])
+
+
 def main():
     if not (os.environ.get("TELEGRAM_TOKEN") and tg.group_id()):
         print("brief: no Telegram group/secrets"); return
     st = jl(STATE)
     clean_topics(st)
     post(st)
+    outlook(st)
 
 
 if __name__ == "__main__":
