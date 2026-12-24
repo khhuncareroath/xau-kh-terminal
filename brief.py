@@ -57,6 +57,30 @@ def clean_topics(st):
         save(st)
 
 
+OLD_IDS = {"signals": 6, "analysis": 8, "proof": 12, "setups": 19, "fun": 41, "crypto": 166}
+
+
+def recheck(st):
+    """Once (24 Dec 2026): the owner still saw deleted topics. Asks Telegram about each old topic, deletes again, asks
+    again. "topic_check" keeps Telegram's own answers. An edit that changes nothing is the only silent way to ask."""
+    if st.get("topic_check") or tg.group_id() != "-1004467399176":
+        return
+    out = {}
+    for key, th in OLD_IDS.items():
+        f = {"chat_id": tg.group_id(), "message_thread_id": th}
+        row = []
+        for method, extra in (("editForumTopic", {"name": tg.SECTIONS[key][0]}), ("deleteForumTopic", {}),
+                              ("editForumTopic", {"name": tg.SECTIONS[key][0]})):
+            try:
+                row.append(f"{method}: {tg._api(method, dict(f, **extra))}")
+            except Exception as e:
+                row.append(f"{method}: {_why(e)}")
+        out[key] = row
+    st["topic_check"] = out
+    save(st)
+    print("brief: topics rechecked")
+
+
 def _why(e):
     """Telegram's own reason. Never the request address: it holds the bot token and this repo is public."""
     try:
@@ -108,6 +132,7 @@ def main():
         print("brief: no Telegram group/secrets"); return
     st = jl(STATE)
     clean_topics(st)
+    recheck(st)
     post(st)
     outlook(st)
 
