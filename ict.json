@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-24 21:30 UTC",
-  "price": 3636.92,
-  "last_bar": "2026-12-24 16:25:00-05:00",
-  "atr_5m": 0.67,
+  "time": "2026-12-24 21:40 UTC",
+  "price": 3636.96,
+  "last_bar": "2026-12-24 16:35:00-05:00",
+  "atr_5m": 0.66,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -336,8 +336,15 @@
       "side": "sell-side",
       "level": 3646.43,
       "name": "1H swing low",
-      "extreme": 3640.53205,
-      "time": "2026-12-24 08:30:00-05:00"
+      "extreme": 3643.2527,
+      "time": "2026-12-24 08:40:00-05:00"
+    },
+    {
+      "side": "buy-side",
+      "level": 3647.92,
+      "name": "15m swing high",
+      "extreme": 3649.07618,
+      "time": "2026-12-24 10:10:00-05:00"
     },
     {
       "side": "sell-side",
@@ -348,19 +355,34 @@
     }
   ],
   "setup": {
-    "stage": 4,
-    "label": "Idea void: price took out the sweep extreme",
-    "dir": "bull",
+    "stage": 3,
+    "label": "Price is in the retest zone",
+    "dir": "bear",
+    "zone": [
+      3634.19,
+      3637.29
+    ],
+    "entry": 3635.74,
+    "stop": 3649.58,
+    "target": 3612.72,
+    "rr": 1.66,
     "reasons": [
-      "New York low at 3630.75 was swept and price closed back inside (sell-side liquidity taken).",
-      "Price closed beyond 3633.59: a bull structure shift right after the sweep."
-    ]
+      "15m swing high at 3647.92 was swept and price closed back inside (buy-side liquidity taken).",
+      "Price closed beyond 3632.57: a bear structure shift right after the sweep.",
+      "Retest zone: order block 3634.19-3637.29.",
+      "1H structure is bull: this goes against it, so treat as lower quality."
+    ],
+    "sweep_time": "2026-12-24 10:10:00-05:00",
+    "shift_time": "2026-12-24 11:35:00-05:00",
+    "sweep_extreme": 3649.08,
+    "sweep_name": "15m swing high",
+    "displacement": true,
+    "risk_atr": 20.86,
+    "note": "Idea to confirm with your own entry model, not a signal."
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-24 11:30",
-      "12-24 11:35",
       "12-24 11:40",
       "12-24 11:45",
       "12-24 11:50",
@@ -418,11 +440,11 @@
       "12-24 16:10",
       "12-24 16:15",
       "12-24 16:20",
-      "12-24 16:25"
+      "12-24 16:25",
+      "12-24 16:30",
+      "12-24 16:35"
     ],
     "ts": [
-      1798129800,
-      1798130100,
       1798130400,
       1798130700,
       1798131000,
@@ -480,23 +502,11 @@
       1798146600,
       1798146900,
       1798147200,
-      1798147500
+      1798147500,
+      1798147800,
+      1798148100
     ],
     "candles": [
-      [
-        3634.19,
-        3637.29,
-        3634.19,
-        3636.65,
-        552.0
-      ],
-      [
-        3636.11,
-        3636.11,
-        3631.87,
-        3632.03,
-        250.0
-      ],
       [
         3632.19,
         3632.19,
@@ -902,11 +912,23 @@
         3636.76,
         3636.92,
         277.0
+      ],
+      [
+        3636.86,
+        3637.06,
+        3636.83,
+        3636.89,
+        277.0
+      ],
+      [
+        3636.9,
+        3637.02,
+        3636.88,
+        3636.96,
+        277.0
       ]
     ],
     "vwap": [
-      3640.4,
-      3640.37,
       3640.3,
       3640.24,
       3640.2,
@@ -964,11 +986,11 @@
       3639.16,
       3639.15,
       3639.15,
-      3639.14
+      3639.14,
+      3639.13,
+      3639.12
     ],
     "sd": [
-      12.3,
-      12.28,
       12.26,
       12.25,
       12.24,
@@ -1026,18 +1048,11 @@
       11.19,
       11.17,
       11.15,
-      11.13
+      11.13,
+      11.11,
+      11.09
     ],
-    "marks": {
-      "sweep": {
-        "price": 3630.75,
-        "i": 2
-      },
-      "mss": {
-        "level": 3633.59,
-        "i": 9
-      }
-    }
+    "marks": {}
   },
   "disclaimer": "Mechanical analysis ideas, not signals or advice."
 }
