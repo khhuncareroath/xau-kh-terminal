@@ -429,4 +429,10 @@ if __name__ == "__main__":
             brief.main()
         except Exception as e:
             print("brief failed:", e)
+        try:   # 5m signals topic: create it now, without waiting for a runner restart (loop.py runs it after that)
+            import goldof_post
+            if not goldof_post.jl(goldof_post.STATE, {}).get("intro"):
+                goldof_post.main()
+        except Exception as e:
+            print("gold 5m failed:", type(e).__name__)
     main(dry="--dry" in sys.argv)

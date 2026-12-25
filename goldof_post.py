@@ -22,11 +22,10 @@ Main signals from the Gold OF indicator, sent when the 5-minute candle closes.
 សញ្ញាសំខាន់ៗពី indicator Gold OF ផ្ញើពេល candle 5 នាទីបិទ។
 
 🟢 ទិញ = buy · 🔴 លក់ = sell
-<b>Wrong at</b> = the idea is wrong there · <b>1R</b> = the same distance the other way
 <b>Trend</b> = Daily, 4H and 1H. All three with the signal is better.
 
-⚠️ Tested on 2 years: 51% won, but −0.04R a trade after costs. This is for learning, use demo or a very small lot.
-⚠️ សាកល្បង 2 ឆ្នាំ៖ ឈ្នះ 51% តែខាតបន្តិចក្រោយគិតថ្លៃ។ សម្រាប់រៀនប៉ុណ្ណោះ ប្រើ demo ឬ lot តូចបំផុត។
+⚠️ Tested on 2 years: 51% won, but −0.04R a trade after costs. This is for learning, set your own stop, use demo or a very small lot.
+⚠️ សាកល្បង 2 ឆ្នាំ៖ ឈ្នះ 51% តែខាតបន្តិចក្រោយគិតថ្លៃ។ សម្រាប់រៀនប៉ុណ្ណោះ ដាក់ SL ខ្លួនឯង ប្រើ demo ឬ lot តូចបំផុត។
 
 <i>A few signals will differ from TradingView: the price feed is not the same.</i>"""
 
@@ -54,8 +53,7 @@ def trend_line(buy):
 
 
 def text(s, extra=""):
-    return (f"{'🟢 ទិញ' if s['buy'] else '🔴 លក់'} <b>XAUUSD 5m</b>\n\nPrice: <b>{fmt(s['price'])}</b>\nWhy: {s['why']}\n"
-            f"Wrong at: <b>{fmt(s['stop'])}</b>\n1R target: <b>{fmt(s['target'])}</b>{extra}")
+    return (f"{'🟢 ទិញ' if s['buy'] else '🔴 លក់'} <b>XAUUSD 5m</b>\n\nPrice: <b>{fmt(s['price'])}</b>\nWhy: {s['why']}{extra}")   # owner 25 Dec: no stop / target in the post (still kept in the record)
 
 
 def settle(st, df):
