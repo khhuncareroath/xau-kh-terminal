@@ -56,6 +56,7 @@ SECTIONS = {   # key: (topic name, Telegram icon colour, wanted topic-icon emoji
     "indicator": ("Indicator · ឧបករណ៍", 9367192, ["📈", "📊", "💡"]),
     "app":      ("App · កម្មវិធី", 9367192, ["📱", "📲", "💻"]),
     "crypto":   ("Crypto · គ្រីបតូ", 16749490, ["🪙", "💰", "📈"]),
+    "gold5m":   ("5m Signals · សញ្ញា 5m", 9367192, ["📈", "💰", "🔥"]),   # his Gold OF indicator (goldof_post.py)
     "biasflow": ("Bias Flow · Alerts", 7322096, ["🧭"]),   # 🧭 ZENN28-style D/H4/H1/M15 flow reminders (biasflow.py)
 }
 
@@ -75,7 +76,7 @@ def muted(title):
 # (assets/tg.js reads it). Every new post in these sections gets an "📲 Open App" button under it, opening the tab
 # that fits. Replies (TP hit, results under a signal) get no button, so threads stay clean. APP_BUTTON=off removes it.
 APP_LINK = os.environ.get("APP_LINK", "https://t.me/XAUKH066566667_bot/app")
-APP_TABS = {"signals": "today", "fun": "today", "setups": "today", "analysis": "today", "news": "news", "macro": "today",
+APP_TABS = {"signals": "today", "fun": "today", "setups": "today", "analysis": "today", "news": "news", "macro": "today", "gold5m": "today",
             "proof": "record"}
 
 
@@ -123,6 +124,8 @@ def section_for(title):
         return "biasflow"      # 🧭 Bias Flow · Alerts (biasflow.py): reminders only, never signals
     if t.startswith("crypto") and "proof" not in t:
         return "crypto"        # ₿ BTC map + weekly data (crypto.py); the crypto record still goes to 🏆 Proof
+    if t == "gold 5m":
+        return "gold5m"
     if t == "macro outlook":
         return "macro"
     if t in ("guide", "lesson"):

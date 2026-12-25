@@ -593,3 +593,12 @@ last confirmed H1 swing (no wait for the hour). studies/bias_compare.py: D+H4+H1
 +1.38 ATR (older +1.74 / newest +0.48), 0.1 flips/week vs closed-H1 56% / 56%, +1.40. Same quality, earlier. Kept.
 Bias posts add 🏃 Late when price is already > 1 x ATR(H1) past the swing that turned (don't chase).
 "WHY THIS BUY/SELL" setup reasons that match the bias now go to 🧭 Alerts; against the bias they stay in Setup reason.
+
+## 🟢🔴 Owner's TradingView indicator "Gold Order Flow - Intraday", main signal (goldof.py) · 25 Dec 2026
+Rebuilt rule by rule (5m, candle-shape volume, default settings). 2 years of spot (Nov 2024 – Dec 2026), entry at the close, $0.40 cost.
+- As in TradingView (1R target, ends when price closes across VWAP): 1,494 signals (13 a week), 36% in profit, raw 0.00R, net −0.06R (t −3.3; older −0.09 / newest 0.00).
+- ★ Combo (at a block): 455, 40%, −0.03R. VWAP only: 1,039, −0.08R. London 13:30-16:00 −0.12R, New York −0.12R, Asia −0.02R.
+- 108 versions (trend filter x session x target 1-3R): median −0.02R, best t 1.9: nothing proven. With D+4H+1H, 1R: 332, 52%, −0.01R = break-even.
+- Live volume is ~10 min late, so the newest candle uses an estimate; need_d 2.2 gives the same count, about 70% the same signals, same result.
+Decision (owner asked for it): live in its own topic with the honest numbers in the pinned intro; every result kept in goldof_state.json.
+- Exact live rule (estimated volume, 1R or wrong level or 3 h, one at a time): 1,281 signals, 11.5 a week, 51% win, raw +0.02R, net −0.04R.
