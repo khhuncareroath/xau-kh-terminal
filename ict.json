@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-28 16:00 UTC",
-  "price": 3594.15,
-  "last_bar": "2026-12-28 10:55:00-05:00",
-  "atr_5m": 4.98,
+  "time": "2026-12-28 16:10 UTC",
+  "price": 3596.18,
+  "last_bar": "2026-12-28 11:05:00-05:00",
+  "atr_5m": 5.03,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -327,36 +327,34 @@
     }
   ],
   "setup": {
-    "stage": 3,
-    "label": "Price is in the retest zone",
-    "dir": "bull",
+    "stage": 2,
+    "label": "Shift confirmed, waiting for the retest",
+    "dir": "bear",
     "zone": [
-      3585.77,
-      3593.16
+      3584.05,
+      3588.6
     ],
-    "entry": 3589.46,
-    "stop": 3580.94,
-    "target": 3602.57,
-    "rr": 1.54,
+    "entry": 3586.33,
+    "stop": 3602.13,
+    "target": 3554.73,
+    "rr": 2.0,
     "reasons": [
-      "1H swing low at 3583.2 was swept and price closed back inside (sell-side liquidity taken).",
-      "Price closed beyond 3593.76: a bull structure shift right after the sweep.",
-      "Retest zone: order block 3585.77-3593.16.",
-      "1H structure is bear: this goes against it, so treat as lower quality."
+      "15m swing high at 3599.71 was swept and price closed back inside (buy-side liquidity taken).",
+      "Price closed beyond 3583.07: a bear structure shift right after the sweep.",
+      "Retest zone: order block 3584.05-3588.6.",
+      "1H structure is bear: agrees."
     ],
-    "sweep_time": "2026-12-28 08:30:00-05:00",
-    "shift_time": "2026-12-28 09:00:00-05:00",
-    "sweep_extreme": 3582.43,
-    "sweep_name": "1H swing low",
+    "sweep_time": "2026-12-28 09:10:00-05:00",
+    "shift_time": "2026-12-28 09:50:00-05:00",
+    "sweep_extreme": 3600.62,
+    "sweep_name": "15m swing high",
     "displacement": false,
-    "risk_atr": 1.71,
+    "risk_atr": 3.14,
     "note": "Idea to confirm with your own entry model, not a signal."
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-28 06:00",
-      "12-28 06:05",
       "12-28 06:10",
       "12-28 06:15",
       "12-28 06:20",
@@ -414,11 +412,11 @@
       "12-28 10:40",
       "12-28 10:45",
       "12-28 10:50",
-      "12-28 10:55"
+      "12-28 10:55",
+      "12-28 11:00",
+      "12-28 11:05"
     ],
     "ts": [
-      1798455600,
-      1798455900,
       1798456200,
       1798456500,
       1798456800,
@@ -476,23 +474,11 @@
       1798472400,
       1798472700,
       1798473000,
-      1798473300
+      1798473300,
+      1798473600,
+      1798473900
     ],
     "candles": [
-      [
-        3600.12,
-        3603.16,
-        3600.12,
-        3602.84,
-        246.0
-      ],
-      [
-        3602.28,
-        3602.28,
-        3599.32,
-        3600.52,
-        195.0
-      ],
       [
         3600.06,
         3602.29,
@@ -890,19 +876,31 @@
         3592.71,
         3588.35,
         3592.08,
-        0.0
+        273.0
       ],
       [
         3590.91,
-        3594.91,
+        3595.96,
         3590.91,
-        3594.15,
+        3595.63,
+        242.0
+      ],
+      [
+        3594.9,
+        3597.64,
+        3593.7,
+        3596.87,
+        0.0
+      ],
+      [
+        3596.79,
+        3598.42,
+        3595.84,
+        3596.18,
         394.5
       ]
     ],
     "vwap": [
-      3609.18,
-      3609.14,
       3609.08,
       3609.04,
       3609.02,
@@ -959,12 +957,12 @@
       3603.04,
       3603.0,
       3602.94,
-      3602.94,
-      3602.88
+      3602.89,
+      3602.85,
+      3602.85,
+      3602.82
     ],
     "sd": [
-      13.52,
-      13.5,
       13.48,
       13.47,
       13.46,
@@ -1021,23 +1019,25 @@
       14.01,
       13.98,
       13.97,
-      13.97,
-      13.95
+      13.96,
+      13.95,
+      13.95,
+      13.91
     ],
     "marks": {
       "sweep": {
-        "price": 3583.2,
-        "i": 30
-      },
-      "mss": {
-        "level": 3593.76,
+        "price": 3599.71,
         "i": 36
       },
+      "mss": {
+        "level": 3583.07,
+        "i": 44
+      },
       "zone": {
-        "lo": 3585.77,
-        "hi": 3593.16,
+        "lo": 3584.05,
+        "hi": 3588.6,
         "kind": "ob",
-        "i": 33
+        "i": 42
       }
     }
   },
