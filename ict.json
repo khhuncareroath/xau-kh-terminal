@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-28 19:40 UTC",
-  "price": 3588.86,
-  "last_bar": "2026-12-28 14:35:00-05:00",
-  "atr_5m": 2.88,
+  "time": "2026-12-28 19:50 UTC",
+  "price": 3588.32,
+  "last_bar": "2026-12-28 14:45:00-05:00",
+  "atr_5m": 2.62,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -44,7 +44,7 @@
           "dir": "bear",
           "lo": 3589.89,
           "hi": 3590.78,
-          "status": "open",
+          "status": "partial",
           "time": "2026-12-28 14:25:00-05:00"
         },
         {
@@ -250,11 +250,11 @@
           "time": "2026-12-27 17:00:00-05:00"
         },
         {
-          "dir": "bear",
-          "lo": 3637.03,
-          "hi": 3639.66,
-          "status": "partial",
-          "time": "2026-12-27 09:00:00-05:00"
+          "dir": "bull",
+          "lo": 3526.32,
+          "hi": 3551.06,
+          "status": "open",
+          "time": "2026-11-25 13:00:00-05:00"
         }
       ]
     },
@@ -329,34 +329,32 @@
   "setup": {
     "stage": 3,
     "label": "Price is in the retest zone",
-    "dir": "bull",
+    "dir": "bear",
     "zone": [
-      3588.86,
-      3590.92
+      3584.05,
+      3588.6
     ],
-    "entry": 3589.89,
-    "stop": 3582.34,
-    "target": 3602.57,
-    "rr": 1.68,
+    "entry": 3586.33,
+    "stop": 3601.41,
+    "target": 3556.17,
+    "rr": 2.0,
     "reasons": [
-      "15m swing low at 3583.72 was swept and price closed back inside (sell-side liquidity taken).",
-      "Price closed beyond 3592.07: a bull structure shift right after the sweep.",
-      "Retest zone: order block 3588.86-3590.92.",
-      "1H structure is bear: this goes against it, so treat as lower quality."
+      "15m swing high at 3599.71 was swept and price closed back inside (buy-side liquidity taken).",
+      "Price closed beyond 3583.07: a bear structure shift right after the sweep.",
+      "Retest zone: order block 3584.05-3588.6.",
+      "1H structure is bear: agrees."
     ],
-    "sweep_time": "2026-12-28 13:50:00-05:00",
-    "shift_time": "2026-12-28 14:20:00-05:00",
-    "sweep_extreme": 3583.2,
-    "sweep_name": "15m swing low",
+    "sweep_time": "2026-12-28 09:10:00-05:00",
+    "shift_time": "2026-12-28 09:50:00-05:00",
+    "sweep_extreme": 3600.62,
+    "sweep_name": "15m swing high",
     "displacement": false,
-    "risk_atr": 2.62,
+    "risk_atr": 5.75,
     "note": "Idea to confirm with your own entry model, not a signal."
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-28 09:40",
-      "12-28 09:45",
       "12-28 09:50",
       "12-28 09:55",
       "12-28 10:00",
@@ -414,11 +412,11 @@
       "12-28 14:20",
       "12-28 14:25",
       "12-28 14:30",
-      "12-28 14:35"
+      "12-28 14:35",
+      "12-28 14:40",
+      "12-28 14:45"
     ],
     "ts": [
-      1798468800,
-      1798469100,
       1798469400,
       1798469700,
       1798470000,
@@ -476,23 +474,11 @@
       1798485600,
       1798485900,
       1798486200,
-      1798486500
+      1798486500,
+      1798486800,
+      1798487100
     ],
     "candles": [
-      [
-        3584.05,
-        3588.6,
-        3584.05,
-        3586.71,
-        497.0
-      ],
-      [
-        3587.02,
-        3587.06,
-        3583.2,
-        3583.63,
-        536.0
-      ],
       [
         3584.36,
         3585.0,
@@ -890,19 +876,31 @@
         3589.89,
         3587.44,
         3589.69,
-        0.0
+        263.0
       ],
       [
         3589.23,
         3589.5,
         3588.35,
-        3588.86,
-        269.5
+        3589.34,
+        129.0
+      ],
+      [
+        3589.03,
+        3590.15,
+        3588.92,
+        3589.08,
+        0.0
+      ],
+      [
+        3589.28,
+        3589.78,
+        3587.32,
+        3588.32,
+        263.0
       ]
     ],
     "vwap": [
-      3604.24,
-      3604.05,
       3603.89,
       3603.81,
       3603.64,
@@ -959,12 +957,12 @@
       3600.59,
       3600.57,
       3600.53,
-      3600.53,
-      3600.49
+      3600.49,
+      3600.47,
+      3600.47,
+      3600.43
     ],
     "sd": [
-      14.03,
-      14.1,
       14.16,
       14.18,
       14.16,
@@ -1022,22 +1020,14 @@
       13.73,
       13.71,
       13.71,
-      13.71
+      13.7,
+      13.7,
+      13.7
     ],
     "marks": {
-      "sweep": {
-        "price": 3583.72,
-        "i": 50
-      },
       "mss": {
-        "level": 3592.07,
-        "i": 56
-      },
-      "zone": {
-        "lo": 3588.86,
-        "hi": 3590.92,
-        "kind": "ob",
-        "i": 54
+        "level": 3583.07,
+        "i": 0
       }
     }
   },
