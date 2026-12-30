@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-30 11:40 UTC",
-  "price": 3539.88,
-  "last_bar": "2026-12-30 06:35:00-05:00",
-  "atr_5m": 2.07,
+  "time": "2026-12-30 11:50 UTC",
+  "price": 3539.35,
+  "last_bar": "2026-12-30 06:45:00-05:00",
+  "atr_5m": 2.09,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -326,13 +326,6 @@
   },
   "sweeps": [
     {
-      "side": "buy-side",
-      "level": 3565.51,
-      "name": "15m swing high",
-      "extreme": 3566.06297,
-      "time": "2026-12-30 00:20:00-05:00"
-    },
-    {
       "side": "sell-side",
       "level": 3547.61,
       "name": "London low",
@@ -345,39 +338,26 @@
       "name": "15m swing low",
       "extreme": 3540.70035,
       "time": "2026-12-30 06:25:00-05:00"
+    },
+    {
+      "side": "sell-side",
+      "level": 3539.35,
+      "name": "New York low",
+      "extreme": 3539.07135,
+      "time": "2026-12-30 06:40:00-05:00"
     }
   ],
   "setup": {
-    "stage": 2,
-    "label": "Shift confirmed, waiting for the retest",
-    "dir": "bear",
-    "zone": [
-      3564.98,
-      3568.24
-    ],
-    "entry": 3566.61,
-    "stop": 3566.69,
-    "target": 3562.27,
-    "rr": 58.66,
+    "stage": 1,
+    "label": "Sweep happened, waiting for a structure shift",
+    "dir": "bull",
     "reasons": [
-      "15m swing high at 3565.51 was swept and price closed back inside (buy-side liquidity taken).",
-      "Price closed beyond 3562.27: a bear structure shift right after the sweep.",
-      "Retest zone: order block 3564.98-3568.24.",
-      "1H structure is bull: this goes against it, so treat as lower quality."
-    ],
-    "sweep_time": "2026-12-30 00:20:00-05:00",
-    "shift_time": "2026-12-30 02:25:00-05:00",
-    "sweep_extreme": 3566.06,
-    "sweep_name": "15m swing high",
-    "displacement": false,
-    "risk_atr": 0.04,
-    "note": "Idea to confirm with your own entry model, not a signal."
+      "New York low at 3539.35 was swept and price closed back inside (sell-side liquidity taken)."
+    ]
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-30 01:40",
-      "12-30 01:45",
       "12-30 01:50",
       "12-30 01:55",
       "12-30 02:00",
@@ -435,11 +415,11 @@
       "12-30 06:20",
       "12-30 06:25",
       "12-30 06:30",
-      "12-30 06:35"
+      "12-30 06:35",
+      "12-30 06:40",
+      "12-30 06:45"
     ],
     "ts": [
-      1798612800,
-      1798613100,
       1798613400,
       1798613700,
       1798614000,
@@ -497,23 +477,11 @@
       1798629600,
       1798629900,
       1798630200,
-      1798630500
+      1798630500,
+      1798630800,
+      1798631100
     ],
     "candles": [
-      [
-        3567.17,
-        3568.26,
-        3566.46,
-        3566.56,
-        131.0
-      ],
-      [
-        3566.83,
-        3568.62,
-        3566.8,
-        3568.42,
-        109.0
-      ],
       [
         3568.27,
         3568.54,
@@ -911,19 +879,31 @@
         3541.22,
         3540.45,
         3541.07,
-        0.0
+        313.0
       ],
       [
         3541.04,
         3541.04,
         3539.75,
         3539.88,
+        185.0
+      ],
+      [
+        3540.12,
+        3540.57,
+        3539.07,
+        3540.11,
+        0.0
+      ],
+      [
+        3540.03,
+        3540.57,
+        3538.97,
+        3539.35,
         201.0
       ]
     ],
     "vwap": [
-      3551.56,
-      3551.64,
       3551.73,
       3551.82,
       3552.08,
@@ -980,12 +960,12 @@
       3553.11,
       3553.03,
       3552.89,
-      3552.89,
-      3552.82
+      3552.78,
+      3552.72,
+      3552.72,
+      3552.64
     ],
     "sd": [
-      9.54,
-      9.59,
       9.63,
       9.67,
       9.78,
@@ -1042,19 +1022,15 @@
       8.9,
       8.9,
       8.93,
-      8.93,
-      8.95
+      8.96,
+      8.98,
+      8.98,
+      9.01
     ],
     "marks": {
-      "mss": {
-        "level": 3562.27,
-        "i": 9
-      },
-      "zone": {
-        "lo": 3564.98,
-        "hi": 3568.24,
-        "kind": "ob",
-        "i": 3
+      "sweep": {
+        "price": 3539.35,
+        "i": 58
       }
     }
   },
