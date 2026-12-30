@@ -1,13 +1,13 @@
 {
- "time": "2026-12-30 13:50 UTC",
- "last_bar": "2026-12-30 08:45:00-05:00",
- "price": 3532.87,
+ "time": "2026-12-30 14:00 UTC",
+ "last_bar": "2026-12-30 08:55:00-05:00",
+ "price": 3537.93,
  "signals": [
   {
-   "entry": 3532.87,
+   "entry": 3537.93,
    "dir": "bull",
    "stop": 3526.14,
-   "target": 3542.97,
+   "target": 3555.62,
    "trigger_time": "2026-12-30 09:05:00-05:00",
    "model": "ny_breakout",
    "rr": 1.5,
@@ -18,6 +18,22 @@
     "avg_R": 0.046
    },
    "description": "New York breakout of the 08:00-08:30 range, stop at the range middle, 1.5R target"
+  },
+  {
+   "entry": 3532.68,
+   "dir": "bull",
+   "stop": 3519.45,
+   "target": 3548.33,
+   "trigger_time": "2026-12-30 08:50:00-05:00",
+   "model": "vwap_fade",
+   "rr": 1.18,
+   "proven": false,
+   "backtest": {
+    "trades": 656,
+    "win_rate_pct": 31,
+    "avg_R": -0.147
+   },
+   "description": "Fade a 2-sigma VWAP stretch in London or New York, target VWAP"
   }
  ]
 }
