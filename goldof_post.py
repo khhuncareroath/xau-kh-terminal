@@ -2,7 +2,7 @@
 goldof.py holds the rules. One post per signal when the 5m candle closes, one open signal at a time, nothing repeated.
 Every signal and its result is kept in goldof_state.json, so the real record can be checked later.
 Two-year test (studies/RESULTS.md, 25 Dec 2026): 1,281 signals, 51% win, about break-even before costs, -0.04R after them. NOT a proven
-edge, and the intro in the topic says so.  GOLDOF=off stops it.  Run every cycle:  python goldof_post.py"""
+edge, and the intro in the topic says so.  OFF since 31 Dec 2026 (owner: not used any more). GOLDOF=on brings it back.  Run every cycle:  python goldof_post.py"""
 import json
 import os
 import time
@@ -106,7 +106,7 @@ def find(df):
 
 
 def main():
-    if os.environ.get("GOLDOF", "on") == "off" or not (os.environ.get("TELEGRAM_TOKEN") and group_id()):
+    if os.environ.get("GOLDOF", "off") == "off" or not (os.environ.get("TELEGRAM_TOKEN") and group_id()):
         print("gold 5m: off"); return
     st = jl(STATE, {})
     if not st.get("intro"):
