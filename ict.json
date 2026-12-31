@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-31 21:00 UTC",
-  "price": 3570.13,
-  "last_bar": "2026-12-31 15:55:00-05:00",
-  "atr_5m": 2.33,
+  "time": "2026-12-31 21:10 UTC",
+  "price": 3572.12,
+  "last_bar": "2026-12-31 16:00:00-05:00",
+  "atr_5m": 2.32,
   "rules": "current",
   "timeframes": {
     "5m": {
@@ -55,11 +55,11 @@
           "time": "2026-12-31 08:45:00-05:00"
         },
         {
-          "dir": "bull",
-          "lo": 3561.89,
-          "hi": 3562.86,
-          "status": "open",
-          "time": "2026-12-31 08:40:00-05:00"
+          "dir": "bear",
+          "lo": 3578.58,
+          "hi": 3580.51,
+          "status": "partial",
+          "time": "2026-12-31 14:15:00-05:00"
         }
       ]
     },
@@ -113,18 +113,18 @@
       ],
       "fvgs": [
         {
-          "dir": "bull",
-          "lo": 3564.44,
-          "hi": 3569.26,
-          "status": "partial",
-          "time": "2026-12-31 08:45:00-05:00"
-        },
-        {
           "dir": "bear",
           "lo": 3574.0,
           "hi": 3575.82,
           "status": "open",
           "time": "2026-12-31 15:30:00-05:00"
+        },
+        {
+          "dir": "bull",
+          "lo": 3564.44,
+          "hi": 3569.26,
+          "status": "partial",
+          "time": "2026-12-31 08:45:00-05:00"
         },
         {
           "dir": "bull",
@@ -167,6 +167,13 @@
           "hi": 3530.21,
           "status": "tested",
           "time": "2026-12-30 15:00:00-05:00"
+        },
+        {
+          "dir": "bull",
+          "lo": 3571.05,
+          "hi": 3593.63,
+          "status": "tested",
+          "time": "2026-12-31 10:00:00-05:00"
         }
       ],
       "fvgs": [
@@ -319,13 +326,6 @@
   },
   "sweeps": [
     {
-      "side": "buy-side",
-      "level": 3591.18,
-      "name": "New York high",
-      "extreme": 3593.63208,
-      "time": "2026-12-31 10:05:00-05:00"
-    },
-    {
       "side": "sell-side",
       "level": 3574.88,
       "name": "15m swing low",
@@ -338,38 +338,26 @@
       "name": "15m swing low",
       "extreme": 3573.16599,
       "time": "2026-12-31 15:40:00-05:00"
+    },
+    {
+      "side": "sell-side",
+      "level": 3570.66,
+      "name": "15m swing low",
+      "extreme": 3569.96098,
+      "time": "2026-12-31 15:55:00-05:00"
     }
   ],
   "setup": {
-    "stage": 2,
-    "label": "Shift confirmed, waiting for the retest",
-    "dir": "bear",
-    "zone": [
-      3581.41,
-      3585.91
-    ],
-    "entry": 3583.66,
-    "stop": 3594.33,
-    "target": 3566.59,
-    "rr": 1.6,
+    "stage": 1,
+    "label": "Sweep happened, waiting for a structure shift",
+    "dir": "bull",
     "reasons": [
-      "New York high at 3591.18 was swept and price closed back inside (buy-side liquidity taken).",
-      "Price closed beyond 3581.02: a bear structure shift right after the sweep.",
-      "Retest zone: order block 3581.41-3585.91.",
-      "1H structure is bull: this goes against it, so treat as lower quality."
-    ],
-    "sweep_time": "2026-12-31 10:05:00-05:00",
-    "shift_time": "2026-12-31 10:30:00-05:00",
-    "sweep_extreme": 3593.63,
-    "sweep_name": "New York high",
-    "displacement": false,
-    "risk_atr": 4.58,
-    "note": "Idea to confirm with your own entry model, not a signal."
+      "15m swing low at 3570.66 was swept and price closed back inside (sell-side liquidity taken)."
+    ]
   },
   "chart": {
     "tf": "5m",
     "times": [
-      "12-31 11:00",
       "12-31 11:05",
       "12-31 11:10",
       "12-31 11:15",
@@ -428,10 +416,10 @@
       "12-31 15:40",
       "12-31 15:45",
       "12-31 15:50",
-      "12-31 15:55"
+      "12-31 15:55",
+      "12-31 16:00"
     ],
     "ts": [
-      1798732800,
       1798733100,
       1798733400,
       1798733700,
@@ -490,16 +478,10 @@
       1798749600,
       1798749900,
       1798750200,
-      1798750500
+      1798750500,
+      1798750800
     ],
     "candles": [
-      [
-        3571.35,
-        3571.56,
-        3565.83,
-        3568.73,
-        805.0
-      ],
       [
         3568.15,
         3570.0,
@@ -910,12 +892,18 @@
         3571.83,
         3572.07,
         3569.96,
-        3570.13,
+        3571.31,
+        291.0
+      ],
+      [
+        3571.05,
+        3572.89,
+        3570.63,
+        3572.12,
         291.0
       ]
     ],
     "vwap": [
-      3564.01,
       3564.04,
       3564.07,
       3564.11,
@@ -974,10 +962,10 @@
       3567.35,
       3567.36,
       3567.38,
-      3567.39
+      3567.39,
+      3567.4
     ],
     "sd": [
-      17.98,
       17.93,
       17.88,
       17.83,
@@ -1036,9 +1024,15 @@
       17.02,
       17.0,
       16.98,
-      16.95
+      16.95,
+      16.93
     ],
-    "marks": {}
+    "marks": {
+      "sweep": {
+        "price": 3570.66,
+        "i": 58
+      }
+    }
   },
   "disclaimer": "Mechanical analysis ideas, not signals or advice."
 }
